@@ -1,3 +1,7 @@
+new server at :
+npm run dev
+
+
 # shabad
 
 npx http-server -p 8000 -c-1
