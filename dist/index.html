@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bani Practice</title>
+<!-- favicon start -->
+
+<link rel="apple-touch-icon" sizes="180x180" href="files/favicon_io/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="files/favicon_io/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="files/favicon_io/favicon-16x16.png">
+<link rel="manifest" href="/site.webmanifest">
+
+<!-- end -->
+
+
+  <!-- Gurmukhi font from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gurmukhi:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>body{color:#4a4a5a;background:#fff;margin:0;font-family:Noto Sans Gurmukhi,sans-serif}#page{max-width:700px;margin:0 auto;padding:40px 20px 80px}h1{color:#1a2a6c;margin:0 0 32px;font-size:28px}.card{color:inherit;background:#f4f5fc;border-radius:14px;margin-bottom:14px;padding:18px 20px;text-decoration:none;transition:background .15s;display:block}.card:hover{background:#d3d8f8}.card .name{color:#1a2a6c;font-size:22px}.card .sub{margin-top:4px;font-size:15px}</style>
+</head>
+<body>
+
+  <div id="page">
+    <h1>Bani Practice</h1>
+    <div id="list">Loading...</div>
+
+    <br/><br/>
+    <h4>Note on how to get maximum benefits: </h4>
+    <p>These passages have the potential to truly change your life, but only if you actively recite or sing them out loud yourself—not by simply sitting and listening.
+
+      
+      <br/>
+Purpose of the Audio: The attached audio files are only meant to help you learn the correct pronunciation, rhythm, and meaning over your first few days.
+<br/><br/>
+How to Practice: Recite or sing each line first, and let the audio repeat after you—not the other way around.
+
+Even if you miss one line that you didnt recite yourselfe, go back and recite it yourself. 
+<br/><br/>
+Putting in this active effort (with total Awareness) is what brings results. By dedicating a few hours to this practice at the beginning, you will feel a shift in your energy from day one, and the transformation in your life will eventually become unmistakable.</p>
+
+  </div>
+
+  
+  <script>
+    const list = document.getElementById("list");
+
+    // Read songs.json and make one link for each song
+    fetch("songs.json")
+      .then(function (res) {
+        if (!res.ok) throw new Error("songs.json not found");
+        return res.json();
+      })
+      .then(function (songs) {
+        list.innerHTML = "";
+
+        songs.forEach(function (song) {
+          const link = document.createElement("a");
+          link.className = "card";
+          // The link carries the song id, like: player.html?song=aarti
+          link.href = "player.html?song=" + encodeURIComponent(song.id);
+
+          const name = document.createElement("div");
+          name.className = "name";
+          name.textContent = song.title;
+          link.appendChild(name);
+
+          if (song.subtitle) {
+            const sub = document.createElement("div");
+            sub.className = "sub";
+            sub.textContent = song.subtitle;
+            link.appendChild(sub);
+          }
+
+          list.appendChild(link);
+        });
+      })
+      .catch(function () {
+        list.textContent = "Could not load songs.json. Make sure you opened this page through a local server.";
+      });
+  </script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+[
+  {
+    "id": "japji",
+    "title": "Japji",
+    "subtitle": "20 pages japji",
+    "lyrics": "files/japji.md",
+    "audio": "files/japji.mp3"
+  },
+   {
+    "id": "JapSahib",
+    "title": "Jaap Sahib",
+    "subtitle": "24 pages - difficult run audio at 0.5 speed ( no need for audio just say it ) ",
+    "lyrics": "files/JapSahib.md",
+    "audio": "files/JapSahib.mp3"
+  },
+  {
+    "id": "savaiye",
+    "title": "Tav Prasad savaiye",
+    "subtitle": "Add your own details here",
+    "lyrics": "files/savaiye.md",
+    "audio": "files/savaiye.mp3"
+  }, 
+  {
+    "id": "chaupai",
+    "title": "Chaupai",
+    "subtitle": "Add your own details here",
+    "lyrics": "files/chaupai.md",
+    "audio": "files/chaupai.mp3"
+  },
+  {
+    "id": "anand",
+    "title": "Anand Sahib",
+    "subtitle": "11 pages ",
+    "lyrics": "files/anand.md",
+    "audio": "files/anand.mp3"
+  }, 
+  
+ 
+  {
+    "id": "aarti",
+    "title": "Aarti",
+    "subtitle": "-",
+    "lyrics": "files/aarti.md",
+    "audio": "files/aarti.mp3"
+  }, 
+
+  {
+    "id": "Rehras",
+    "title": "Rehras",
+    "subtitle": "Add your own details here",
+    "lyrics": "files/Rehras.md",
+    "audio": "files/Rehras.mp3"
+  }, 
+
+
+   {
+    "id": "===========",
+    "title": "=================================",
+    "subtitle": "-",
+    "lyrics": "files/aarti.md",
+    "audio": "files/aarti.mp3"
+  }, 
+
+
+  
+  {
+    "id": "sukhmani",
+    "title": "sukhmani",
+    "subtitle": "sukhmani",
+    "lyrics": "files/sukhmani.md",
+    "audio": "files/sukhmani.mp3"
+  }, 
+  {
+    "id": "rakhia",
+    "title": "rakhia-de-shabad",
+    "subtitle": "sukhmani",
+    "lyrics": "files/sukhmani.md",
+    "audio": "files/sukhmani.mp3"
+  }, 
+  {
+    "id": "Kvach",
+    "title": "Brahm-Kvach",
+    "subtitle": "B Kvach",
+    "lyrics": "files/Kvach.md",
+    "audio": "files/Kvach.mp3"
+  }, 
+  {
+    "id": "chandi",
+    "title": "chandi-no fear total bebak - wont fear to fight  ",
+    "subtitle": "chandi",
+    "lyrics": "files/chandi.md",
+    "audio": "files/chandi.mp3"
+  }
+]
