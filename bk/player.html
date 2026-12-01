@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bani Practice</title>
+
+  <link rel="apple-touch-icon" sizes="180x180" href="files/favicon_io/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="files/favicon_io/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="files/favicon_io/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <!-- Gurmukhi font from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gurmukhi:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      margin: 0;
+      background: #ffffff;
+      color: #4a4a5a;
+      font-family: "Noto Sans Gurmukhi", sans-serif;
+    }
+
+    /* ---------- The fixed bar at the top ---------- */
+    #topBar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      z-index: 10;
+      padding: 8px 12px 0 12px;
+    }
+
+    /* Row 1: back link, percent, speed buttons */
+    #row1 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #backLink {
+      height: 40px;
+      line-height: 40px;
+      padding: 0 14px;
+      border-radius: 20px;
+      background: #eef0fb;
+      color: #1a2a6c;
+      text-decoration: none;
+      font-size: 15px;
+    }
+
+    /* The percent number sits in the middle and takes the free space */
+    #percent {
+      flex: 1;
+      text-align: center;
+      font-size: 16px;
+      color: #1a2a6c;
+    }
+
+    /* Speed group:  [ - ]  1x  [ + ] */
+    #speedGroup {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .smallBtn {
+      height: 40px;
+      min-width: 40px;
+      padding: 0 8px;
+      border: none;
+      border-radius: 20px;
+      background: #eef0fb;
+      color: #1a2a6c;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .smallBtn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    #speedLabel {
+      min-width: 56px;
+      background: transparent;
+      font-weight: 500;
+    }
+
+    /* Row 2: time, timeline, total time */
+    #row2 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 0;
+      font-size: 13px;
+      color: #4a4a5a;
+    }
+
+    #timeline {
+      flex: 1;
+      accent-color: #1a2a6c;
+      cursor: pointer;
+    }
+
+    /* Row 3: -15s, play, +15s (in the middle) */
+    #row3 {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 8px;
+    }
+
+    #playBtn {
+      width: 48px;
+      height: 48px;
+      border: none;
+      border-radius: 50%;
+      background: #1a2a6c;
+      color: #ffffff;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Thin line at the bottom of the bar that grows as you scroll */
+    #scrollTrack {
+      height: 3px;
+      background: #e3e5f3;
+      margin: 0 -12px;
+    }
+
+    #scrollLine {
+      height: 100%;
+      width: 0%;
+      background: #1a2a6c;
+    }
+
+    /* ---------- The lyrics area ---------- */
+    #lyrics {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 200px 24px 120px 24px;
+    }
+
+    /* The row: takes the full width, so hovering anywhere on it works */
+    .line {
+      font-size: 32px;
+      line-height: 1.5;
+      padding: 14px 0;
+      cursor: pointer;
+    }
+
+    /* The text inside the row: this is the part that gets the blue color */
+    .line span {
+      display: inline-block;
+      padding: 4px 12px;
+      margin-left: -12px;
+      border-radius: 14px;
+      transition: background 0.15s;
+    }
+
+    .line:hover span {
+      background: #d3d8f8;
+    }
+
+    .gap {
+      height: 28px;
+    }
+
+    .title {
+      font-size: 20px;
+      color: #1a2a6c;
+      margin: 0 0 40px 0;
+    }
+
+    /* Smaller screens (phones) */
+    @media (max-width: 600px) {
+      #lyrics { padding: 200px 20px 120px 20px; }
+      .line { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- The fixed bar at the top -->
+  <div id="topBar">
+    <div id="row1">
+      <a id="backLink" href="index.html">← Back</a>
+      <div id="percent">0%</div>
+      <div id="speedGroup">
+        <button id="slower" class="smallBtn" title="Slower">−</button>
+        <button id="speedLabel" class="smallBtn" title="Tap to go back to normal speed">1x</button>
+        <button id="faster" class="smallBtn" title="Faster">+</button>
+      </div>
+    </div>
+
+    <div id="row2">
+      <span id="curTime">0:00</span>
+      <input id="timeline" type="range" min="0" max="100" step="0.1" value="0" />
+      <span id="totalTime">0:00</span>
+    </div>
+
+    <div id="row3">
+      <button id="back15"  class="smallBtn" title="Back 15 seconds">-15s</button>
+      <button id="playBtn" title="Play / Pause">▶</button>
+      <button id="fwd15"   class="smallBtn" title="Forward 15 seconds">+15s</button>
+    </div>
+
+    <div id="scrollTrack"><div id="scrollLine"></div></div>
+  </div>
+
+  <div id="lyrics">Loading...</div>
+
+  <!-- The audio player is hidden. The buttons control it. -->
+  <audio id="audio" preload="auto"></audio>
+
+  <script>
+    const audio      = document.getElementById("audio");
+    const playBtn    = document.getElementById("playBtn");
+    const back15     = document.getElementById("back15");
+    const fwd15      = document.getElementById("fwd15");
+    const slower     = document.getElementById("slower");
+    const faster     = document.getElementById("faster");
+    const speedLabel = document.getElementById("speedLabel");
+    const timeline   = document.getElementById("timeline");
+    const curTime    = document.getElementById("curTime");
+    const totalTime  = document.getElementById("totalTime");
+    const percent    = document.getElementById("percent");
+    const scrollLine = document.getElementById("scrollLine");
+    const box        = document.getElementById("lyrics");
+
+    // ===== 1. Find out which song was clicked =====
+    // The link looks like: player.html?song=aarti
+    const songId = new URLSearchParams(window.location.search).get("song");
+
+    fetch("songs.json")
+      .then(function (res) {
+        if (!res.ok) throw new Error("songs.json not found");
+        return res.json();
+      })
+      .then(function (songs) {
+        const song = songs.find(function (s) { return s.id === songId; });
+        if (!song) {
+          box.textContent = "Song not found. Go back and pick a song from the list.";
+          return;
+        }
+        document.title = song.title;   // song name on the browser tab
+        audio.src = song.audio;        // load the mp3 file
+        loadLyrics(song.lyrics);       // load the lyrics file
+      })
+      .catch(function () {
+        box.textContent = "Could not load songs.json. Make sure you opened this page through a local server.";
+      });
+
+    // ===== 2. Read the lyrics file and show it =====
+    function loadLyrics(file) {
+      fetch(file)
+        .then(function (res) {
+          if (!res.ok) throw new Error("File not found");
+          return res.text();
+        })
+        .then(function (text) {
+          box.innerHTML = "";
+          text.split("\n").forEach(function (row) {
+            const clean = row.trim();
+            const el = document.createElement("div");
+
+            if (clean === "") {
+              el.className = "gap";                 // empty line = extra space
+            } else if (clean.startsWith("#")) {
+              el.className = "title";               // line starting with # = title
+              el.textContent = clean.replace(/^#+\s*/, "");
+            } else {
+              el.className = "line";                // normal lyric line
+              const textSpan = document.createElement("span");
+              textSpan.textContent = clean;
+              el.appendChild(textSpan);
+            }
+            box.appendChild(el);
+          });
+          updateScrollPercent();                    // update the percent after the text loads
+        })
+        .catch(function () {
+          box.textContent = "Could not load the lyrics file: " + file;
+        });
+    }
+
+    // ===== 3. Play / pause button =====
+    playBtn.addEventListener("click", function () {
+      if (audio.paused) {
+        audio.play();
+      } else {
+        audio.pause();
+      }
+    });
+
+    audio.addEventListener("play",  function () { playBtn.textContent = "❚❚"; });
+    audio.addEventListener("pause", function () { playBtn.textContent = "▶"; });
+    audio.addEventListener("ended", function () { playBtn.textContent = "▶"; });
+
+    // ===== 4. Back 15 seconds / forward 15 seconds =====
+    back15.addEventListener("click", function () {
+      audio.currentTime = Math.max(0, audio.currentTime - 15);
+    });
+
+    fwd15.addEventListener("click", function () {
+      const end = isNaN(audio.duration) ? audio.currentTime + 15 : audio.duration;
+      audio.currentTime = Math.min(end, audio.currentTime + 15);
+    });
+
+    // ===== 5. Timeline (progress bar) =====
+    // Turn seconds into text like 3:07
+    function formatTime(seconds) {
+      if (isNaN(seconds)) return "0:00";
+      const m = Math.floor(seconds / 60);
+      const s = Math.floor(seconds % 60);
+      return m + ":" + (s < 10 ? "0" : "") + s;
+    }
+
+    // When the audio is ready, we know how long it is
+    audio.addEventListener("loadedmetadata", function () {
+      timeline.max = audio.duration;
+      totalTime.textContent = formatTime(audio.duration);
+      applySpeed();                                  // keep the chosen speed
+    });
+
+    // While it plays, move the dot along the bar
+    let dragging = false;                            // true while you hold the dot
+    audio.addEventListener("timeupdate", function () {
+      curTime.textContent = formatTime(audio.currentTime);
+      if (!dragging) {
+        timeline.value = audio.currentTime;
+      }
+    });
+
+    // When you click or drag on the bar, jump to that time
+    timeline.addEventListener("pointerdown", function () { dragging = true; });
+    timeline.addEventListener("pointerup",   function () { dragging = false; });
+    timeline.addEventListener("input", function () {
+      audio.currentTime = Number(timeline.value);
+      curTime.textContent = formatTime(audio.currentTime);
+    });
+
+    // ===== 6. Speed buttons ( -  1x  + ) =====
+    // Settings: change these three numbers if you want different speeds
+    const SPEED_MIN  = 0.5;    // slowest speed
+    const SPEED_MAX  = 2;      // fastest speed
+    const SPEED_STEP = 0.1;    // how much each tap changes the speed
+
+    let speed = 1;             // 1 = normal speed
+
+    // Load the speed you picked last time (saved in the browser)
+    try {
+      const saved = Number(localStorage.getItem("baniSpeed"));
+      if (saved >= SPEED_MIN && saved <= SPEED_MAX) speed = saved;
+    } catch (e) {}
+
+    function applySpeed() {
+      speed = Math.round(speed * 100) / 100;         // avoids numbers like 0.7000001
+      audio.playbackRate = speed;
+      speedLabel.textContent = speed + "x";
+      slower.disabled = speed <= SPEED_MIN;          // grey out at the limits
+      faster.disabled = speed >= SPEED_MAX;
+      try { localStorage.setItem("baniSpeed", speed); } catch (e) {}
+    }
+    applySpeed();
+
+    slower.addEventListener("click", function () {
+      speed = Math.max(SPEED_MIN, speed - SPEED_STEP);
+      applySpeed();
+    });
+
+    faster.addEventListener("click", function () {
+      speed = Math.min(SPEED_MAX, speed + SPEED_STEP);
+      applySpeed();
+    });
+
+    // Tap the number in the middle to go back to normal speed
+    speedLabel.addEventListener("click", function () {
+      speed = 1;
+      applySpeed();
+    });
+
+    // ===== 7. Scroll percent =====
+    function updateScrollPercent() {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      let p = 0;
+      if (scrollable > 0) {
+        p = Math.round((window.scrollY / scrollable) * 100);
+      }
+      p = Math.max(0, Math.min(100, p));
+      percent.textContent = p + "%";
+      scrollLine.style.width = p + "%";
+    }
+
+    window.addEventListener("scroll", updateScrollPercent);
+    window.addEventListener("resize", updateScrollPercent);
+  </script>
+</body>
+</html>
