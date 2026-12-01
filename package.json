@@ -15,6 +15,9 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-       "build": "vite build"
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "vite": "^8.4.0"
   }
 }
