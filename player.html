@@ -198,6 +198,52 @@
       height: 28px;
     }
 
+    /* A line with a meaning gets a small "i" icon on its right */
+    .line.hasMeaning {
+      position: relative;
+      padding-right: 44px;
+    }
+
+    .infoIcon {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 30px;
+      line-height: 30px;
+      text-align: center;
+      border-radius: 50%;
+      background: #eef0fb;
+      color: #1a2a6c;
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-weight: bold;
+      font-size: 17px;
+      cursor: help;
+      user-select: none;
+    }
+
+    .infoIcon:hover {
+      background: #d3d8f8;
+    }
+
+    /* The meaning bubble. One bubble is shared by all lines. */
+    #tip {
+      position: fixed;
+      z-index: 20;
+      display: none;
+      max-width: min(560px, calc(100vw - 24px));
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: #1a2a6c;
+      color: #ffffff;
+      font-size: 18px;
+      line-height: 1.6;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+      pointer-events: none;
+    }
+
     .title {
       font-size: 20px;
       color: #1a2a6c;
@@ -284,6 +330,9 @@
   <!-- The audio player is hidden. The buttons control it. -->
   <audio id="audio" preload="auto"></audio>
 
+  <!-- The meaning bubble -->
+  <div id="tip"></div>
+
   <script>
     const audio      = document.getElementById("audio");
     const playBtn    = document.getElementById("playBtn");
@@ -306,6 +355,7 @@
     // All the lyric rows, in order. We keep them here so we can
     // place them either in one long column or on pages.
     let items = [];
+    let lastLine = null;      // the most recent lyric row, so a meaning line can attach to it
 
     // ===== 1. Find out which song was clicked =====
     // The link looks like: player.html?song=aarti
@@ -324,14 +374,21 @@
         }
         document.title = song.title;   // song name on the browser tab
         audio.src = song.audio;        // load the mp3 file
-        loadLyrics(song.lyrics);       // load the lyrics file
+        loadLyrics(song.lyrics, song.meanings === true);   // load the lyrics file
       })
       .catch(function () {
         box.textContent = "Could not load songs.json. Make sure you opened this page through a local server.";
       });
 
+    function makeNote(msg) {
+      const n = document.createElement("div");
+      n.style.cssText = "font:14px system-ui,sans-serif;background:#fff3cd;color:#664d03;padding:8px 12px;border-radius:8px;margin-bottom:16px";
+      n.textContent = msg;
+      return n;
+    }
+
     // ===== 2. Read the lyrics file and make the rows =====
-    function loadLyrics(file) {
+    function loadLyrics(file, hasMeanings) {
       fetch(file)
         .then(function (res) {
           if (!res.ok) throw new Error("File not found");
@@ -339,9 +396,36 @@
         })
         .then(function (text) {
           items = [];
+          lastLine = null;
+          let meaningCount = 0;
+          const fileHasArth = /^\s*ਅਰਥ/m.test(text);
           text.split("\n").forEach(function (row) {
-            const clean = row.trim();
+            // trim, and remove invisible characters (BOM, zero-width) that can break matching
+            const clean = row.replace(/[\u200b-\u200d\ufeff]/g, "").normalize("NFC").trim();
             const el = document.createElement("div");
+
+            // A line starting with ਅਰਥ: is a meaning. It is not shown as a row;
+            // it is attached to the lyric line just above it.
+            const meaningMatch = clean.match(/^ਅਰਥ\s*[:：]\s*(.*)$/);
+            if (hasMeanings && meaningMatch) {      // only when songs.json says "meanings": true
+              meaningCount++;
+              if (lastLine) {
+                let icon = lastLine.querySelector(".infoIcon");
+                if (!icon) {
+                  icon = document.createElement("span");
+                  icon.className = "infoIcon";
+                  icon.textContent = "i";
+                  icon.title = "Meaning";
+                  icon.dataset.meaning = "";
+                  lastLine.appendChild(icon);
+                  lastLine.classList.add("hasMeaning");
+                }
+                icon.dataset.meaning = icon.dataset.meaning
+                  ? icon.dataset.meaning + " " + meaningMatch[1]
+                  : meaningMatch[1];
+              }
+              return;
+            }
 
             if (clean === "") {
               el.className = "gap";                 // empty line = extra space
@@ -353,15 +437,69 @@
               const textSpan = document.createElement("span");
               textSpan.textContent = clean;
               el.appendChild(textSpan);
+              lastLine = el;
             }
             items.push(el);                         // keep it in the list
           });
+          // Help message if something is not set up right
+          if (hasMeanings && meaningCount === 0) {
+            items.unshift(makeNote("songs.json says meanings: true, but no line starting with ਅਰਥ: was found in " + file));
+          } else if (!hasMeanings && fileHasArth) {
+            items.unshift(makeNote("This file has ਅਰਥ: lines, but this song's entry in songs.json has no \"meanings\": true"));
+          }
           render();                                 // put the rows on the screen
         })
         .catch(function () {
           box.textContent = "Could not load the lyrics file: " + file;
         });
     }
+
+    // ===== 2b. Meaning bubble =====
+    // Mouse: shows while you hover the "i". Phone / touch: tap the "i" to open, tap again to close.
+    const tip = document.getElementById("tip");
+    let tipLine = null;
+
+    function showTip(icon) {
+      tipLine = icon;
+      tip.textContent = icon.dataset.meaning;
+      tip.style.display = "block";
+
+      const r = icon.getBoundingClientRect();
+      const w = tip.offsetWidth;
+      const h = tip.offsetHeight;
+
+      // Right edge lines up with the icon, but never leaves the screen
+      let left = Math.min(Math.max(12, r.right - w), window.innerWidth - w - 12);
+
+      // Prefer below the line; if no room, go above it
+      let top = r.bottom + 6;
+      if (top + h > window.innerHeight - 8) top = r.top - h - 6;
+
+      tip.style.left = left + "px";
+      tip.style.top  = Math.max(8, top) + "px";
+    }
+
+    function hideTip() {
+      tip.style.display = "none";
+      tipLine = null;
+    }
+
+    box.addEventListener("pointerover", function (e) {
+      if (e.pointerType !== "mouse") return;
+      const icon = e.target.closest(".infoIcon");
+      if (icon) { if (icon !== tipLine) showTip(icon); }
+      else hideTip();
+    });
+    box.addEventListener("pointerleave", function (e) {
+      if (e.pointerType === "mouse") hideTip();
+    });
+    box.addEventListener("click", function (e) {
+      if (e.pointerType === "mouse") return;          // mouse already handled by hover
+      const icon = e.target.closest(".infoIcon");
+      if (!icon || icon === tipLine) hideTip();
+      else showTip(icon);
+    });
+    window.addEventListener("scroll", hideTip);
 
     // ===== 3. Play / pause button =====
     playBtn.addEventListener("click", function () {

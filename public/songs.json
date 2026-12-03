@@ -6,14 +6,16 @@
     "lyrics": "files/japji.md",
     "audio": "files/japji.mp3"
   },
+  
   {
-    "id": "japji",
-    "title": "Japji with meaning",
-    "subtitle": "20 pages",
-    "lyrics": "files/japjim.md",
-    "audio": "files/japji.mp3",
-    "meanings": true
-  },
+  "id": "japji-meaning",
+  "title": "Japji with meaning",
+  "subtitle": "20 pages",
+  "lyrics": "files/japjim.md",
+  "audio": "files/japji.mp3",
+  "meanings": true
+},
+  
    {
     "id": "JapSahib",
     "title": "Jaap Sahib",

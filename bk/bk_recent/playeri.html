@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bani Practice</title>
+
+  <!-- Gurmukhi font from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gurmukhi:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* The size of the lyric text. The A- and A+ buttons change this number. */
+    :root {
+      --lyric-size: 32px;
+    }
+
+    /* Helps the page "click into place" when you scroll in two-page mode */
+    html {
+      scroll-snap-type: y proximity;
+    }
+
+    body {
+      margin: 0;
+      background: #ffffff;
+      color: #4a4a5a;
+      font-family: "Noto Sans Gurmukhi", sans-serif;
+    }
+
+    /* ---------- The fixed bar at the top ---------- */
+    #topBar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      z-index: 10;
+      padding: 8px 12px 0 12px;
+    }
+
+    /* Row 1: back link, percent, speed buttons */
+    #row1 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #backLink {
+      height: 40px;
+      line-height: 40px;
+      padding: 0 14px;
+      border-radius: 20px;
+      background: #eef0fb;
+      color: #1a2a6c;
+      text-decoration: none;
+      font-size: 15px;
+    }
+
+    /* The percent number sits in the middle and takes the free space */
+    #percent {
+      flex: 1;
+      text-align: center;
+      font-size: 16px;
+      color: #1a2a6c;
+    }
+
+    /* Speed group:  [ - ]  1x  [ + ] */
+    #speedGroup {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .smallBtn {
+      height: 40px;
+      min-width: 40px;
+      padding: 0 8px;
+      border: none;
+      border-radius: 20px;
+      background: #eef0fb;
+      color: #1a2a6c;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .smallBtn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    #speedLabel {
+      min-width: 56px;
+      background: transparent;
+      font-weight: 500;
+    }
+
+    /* Row 2: time, timeline, total time */
+    #row2 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 0;
+      font-size: 13px;
+      color: #4a4a5a;
+    }
+
+    #timeline {
+      flex: 1;
+      accent-color: #1a2a6c;
+      cursor: pointer;
+    }
+
+    /* Row 3: page button on the left, -15s / play / +15s in the middle, text size on the right */
+    #row3 {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;   /* left space | middle | right space */
+      align-items: center;
+      padding-bottom: 8px;
+    }
+
+    #layoutGroup {
+      justify-self: start;
+    }
+
+    #transport {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    #fontGroup {
+      display: flex;
+      gap: 4px;
+      justify-self: end;
+    }
+
+    #playBtn {
+      width: 48px;
+      height: 48px;
+      border: none;
+      border-radius: 50%;
+      background: #1a2a6c;
+      color: #ffffff;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Thin line at the bottom of the bar that grows as you scroll */
+    #scrollTrack {
+      height: 3px;
+      background: #e3e5f3;
+      margin: 0 -12px;
+    }
+
+    #scrollLine {
+      height: 100%;
+      width: 0%;
+      background: #1a2a6c;
+    }
+
+    /* ---------- The lyrics area (one column, the normal view) ---------- */
+    #lyrics {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 200px 24px 120px 24px;
+    }
+
+    /* The row: Punjabi text on the left, the "i" icon on the right.
+       The row takes the full width, so hovering anywhere on it works. */
+    
+    .line {
+      font-size: var(--lyric-size);
+      line-height: 1.5;
+      padding: 14px 0;
+      position: relative;
+    }
+
+    /* The Punjabi text: this is the part that gets the blue color */
+    .line .lineText {
+      display: inline-block;
+      min-width: 0;
+      padding: 4px 12px;
+      margin-left: -12px;
+      border-radius: 14px;
+      transition: background 0.15s;
+    }
+
+    .line:hover .lineText {
+      background: #d3d8f8;
+    }
+
+    /* The small "i" icon on the right of a line that has a meaning */
+    .infoIcon {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      line-height: 28px;
+      text-align: center;
+      border-radius: 50%;
+      background: #eef0fb;
+      color: #1a2a6c;
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: help;
+      user-select: none;
+
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .infoIcon:hover {
+      background: #d3d8f8;
+    }
+
+    /* The floating box that shows the English meaning */
+    #meaningPop {
+      position: fixed;
+      display: none;
+      max-width: 420px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: #1a2a6c;
+      color: #ffffff;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: max(16px, calc(var(--lyric-size) * 0.55));   /* grows with A+ / A- */
+      line-height: 1.4;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .gap {
+      height: 28px;
+    }
+
+    .title {
+      font-size: 20px;
+      color: #1a2a6c;
+      margin: 0 0 40px 0;
+    }
+
+    /* ---------- Two-page mode: only on wide screens (laptop) ---------- */
+    @media (min-width: 901px) {
+      /* The pages sit in a grid, two across: page 1 | page 2, then page 3 | page 4 ... */
+      #lyrics.twoCol {
+        max-width: 1500px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        align-items: start;
+        padding: calc(var(--bar-h, 150px) + 16px) 24px 16px 24px;
+      }
+
+      /* One page = exactly one screen tall (height is set by the script) */
+      .page {
+        height: var(--page-h, 500px);
+        box-sizing: border-box;
+        overflow: hidden;
+        padding: 8px 24px;
+        border: 1px solid #e3e5f3;
+        border-radius: 14px;
+        scroll-snap-align: start;
+        scroll-margin-top: calc(var(--bar-h, 150px) + 16px);
+      }
+    }
+
+    /* Smaller screens (phones): hide the page button, one column only */
+    @media (max-width: 900px) {
+      #layoutGroup {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      #lyrics { padding: 200px 20px 120px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- The fixed bar at the top -->
+  <div id="topBar">
+    <div id="row1">
+      <a id="backLink" href="index.html">← Back</a>
+      <div id="percent">0%</div>
+      <div id="speedGroup">
+        <button id="slower" class="smallBtn" title="Slower">−</button>
+        <button id="speedLabel" class="smallBtn" title="Tap to go back to normal speed">1x</button>
+        <button id="faster" class="smallBtn" title="Faster">+</button>
+      </div>
+    </div>
+
+    <div id="row2">
+      <span id="curTime">0:00</span>
+      <input id="timeline" type="range" min="0" max="100" step="0.1" value="0" />
+      <span id="totalTime">0:00</span>
+    </div>
+
+    <div id="row3">
+      <div id="layoutGroup">
+        <button id="layoutBtn" class="smallBtn" title="Switch between one column and two pages side by side">2 pages</button>
+      </div>
+      <div id="transport">
+        <button id="back15"  class="smallBtn" title="Back 15 seconds">-15s</button>
+        <button id="playBtn" title="Play / Pause">▶</button>
+        <button id="fwd15"   class="smallBtn" title="Forward 15 seconds">+15s</button>
+      </div>
+      <div id="fontGroup">
+        <button id="smaller" class="smallBtn" title="Smaller text">A−</button>
+        <button id="bigger"  class="smallBtn" title="Bigger text">A+</button>
+      </div>
+    </div>
+
+    <div id="scrollTrack"><div id="scrollLine"></div></div>
+  </div>
+
+  <div id="lyrics">Loading...</div>
+
+  <!-- The audio player is hidden. The buttons control it. -->
+  <audio id="audio" preload="auto"></audio>
+
+  <script>
+    const audio      = document.getElementById("audio");
+    const playBtn    = document.getElementById("playBtn");
+    const back15     = document.getElementById("back15");
+    const fwd15      = document.getElementById("fwd15");
+    const slower     = document.getElementById("slower");
+    const faster     = document.getElementById("faster");
+    const speedLabel = document.getElementById("speedLabel");
+    const smaller    = document.getElementById("smaller");
+    const bigger     = document.getElementById("bigger");
+    const timeline   = document.getElementById("timeline");
+    const curTime    = document.getElementById("curTime");
+    const totalTime  = document.getElementById("totalTime");
+    const percent    = document.getElementById("percent");
+    const scrollLine = document.getElementById("scrollLine");
+    const layoutBtn  = document.getElementById("layoutBtn");
+    const topBar     = document.getElementById("topBar");
+    const box        = document.getElementById("lyrics");
+
+    // All the lyric rows, in order. We keep them here so we can
+    // place them either in one long column or on pages.
+    let items = [];
+
+    // ===== 1. Find out which song was clicked =====
+    // The link looks like: player.html?song=aarti
+    const songId = new URLSearchParams(window.location.search).get("song");
+
+    fetch("songs.json")
+      .then(function (res) {
+        if (!res.ok) throw new Error("songs.json not found");
+        return res.json();
+      })
+      .then(function (songs) {
+        const song = songs.find(function (s) { return s.id === songId; });
+        if (!song) {
+          box.textContent = "Song not found. Go back and pick a song from the list.";
+          return;
+        }
+        document.title = song.title;   // song name on the browser tab
+        audio.src = song.audio;        // load the mp3 file
+        loadLyrics(song.lyrics);       // load the lyrics file
+      })
+      .catch(function () {
+        box.textContent = "Could not load songs.json. Make sure you opened this page through a local server.";
+      });
+
+    // ===== 2. Read the lyrics file and make the rows =====
+
+    // Does this text have Punjabi (Gurmukhi) letters in it?
+    function hasGurmukhi(text) {
+      return /[\u0A00-\u0A7F]/.test(text);
+    }
+
+    // Make the small "i" icon (the meaning is stored inside it)
+    function makeIcon() {
+      const icon = document.createElement("span");
+      icon.className = "infoIcon";
+      icon.textContent = "i";
+      icon.title = "Meaning";
+      icon.dataset.meaning = "";
+      return icon;
+    }
+
+    function loadLyrics(file) {
+      fetch(file)
+        .then(function (res) {
+          if (!res.ok) throw new Error("File not found");
+          return res.text();
+        })
+        .then(function (text) {
+          items = [];
+           let lastEl   = null;    // the last Punjabi line we made
+          let lastIcon = null;    // its "i" icon (made when its meaning is found)
+          let blankCount = 0;     // how many empty lines in a row
+
+          text.split("\n").forEach(function (row) {
+            const clean = row.trim();
+
+            // One empty line is ignored. Two empty lines in a row make one space.
+            if (clean === "") {
+              blankCount++;
+              if (blankCount === 2) {
+                const gap = document.createElement("div");
+                gap.className = "gap";
+                items.push(gap);
+              }
+              return;
+            }
+            blankCount = 0;
+
+            // Line starting with # = title
+            if (clean.startsWith("#")) {
+              const title = document.createElement("div");
+              title.className = "title";
+              title.textContent = clean.replace(/^#+\s*/, "");
+              items.push(title);
+              lastEl = null;
+              lastIcon = null;
+              return;
+            }
+
+            // Is this line a meaning?
+            //  - a line starting with ">" is a meaning
+            //  - a line with NO Punjabi letters, right after a Punjabi line, is a meaning
+            let meaningText = null;
+            if (clean.startsWith(">")) {
+              meaningText = clean.replace(/^>\s*/, "");
+            } else if (!hasGurmukhi(clean) && lastEl) {
+              meaningText = clean;
+            }
+
+            if (meaningText !== null && lastEl) {
+              // Put the meaning inside the "i" icon of the Punjabi line above
+              if (!lastIcon) {
+                lastIcon = makeIcon();
+                lastEl.appendChild(lastIcon);
+              }
+              lastIcon.dataset.meaning = lastIcon.dataset.meaning
+                ? lastIcon.dataset.meaning + " " + meaningText
+                : meaningText;
+              return;
+            }
+
+            // Otherwise it is a normal Punjabi lyric line
+            const el = document.createElement("div");
+            el.className = "line";
+            const textSpan = document.createElement("span");
+            textSpan.className = "lineText";
+            textSpan.textContent = meaningText !== null ? meaningText : clean;
+            el.appendChild(textSpan);
+            items.push(el);
+            lastEl = el;
+            lastIcon = null;
+          });
+
+          render();                                 // put the rows on the screen
+        })
+        .catch(function () {
+          box.textContent = "Could not load the lyrics file: " + file;
+        });
+    }
+
+    // ===== 3. Play / pause button =====
+    playBtn.addEventListener("click", function () {
+      if (audio.paused) {
+        audio.play();
+      } else {
+        audio.pause();
+      }
+    });
+
+    audio.addEventListener("play",  function () { playBtn.textContent = "❚❚"; });
+    audio.addEventListener("pause", function () { playBtn.textContent = "▶"; });
+    audio.addEventListener("ended", function () { playBtn.textContent = "▶"; });
+
+    // ===== 4. Back 15 seconds / forward 15 seconds =====
+    back15.addEventListener("click", function () {
+      audio.currentTime = Math.max(0, audio.currentTime - 15);
+    });
+
+    fwd15.addEventListener("click", function () {
+      const end = isNaN(audio.duration) ? audio.currentTime + 15 : audio.duration;
+      audio.currentTime = Math.min(end, audio.currentTime + 15);
+    });
+
+    // ===== 5. Timeline (progress bar) =====
+    // Turn seconds into text like 3:07
+    function formatTime(seconds) {
+      if (isNaN(seconds)) return "0:00";
+      const m = Math.floor(seconds / 60);
+      const s = Math.floor(seconds % 60);
+      return m + ":" + (s < 10 ? "0" : "") + s;
+    }
+
+    // When the audio is ready, we know how long it is
+    audio.addEventListener("loadedmetadata", function () {
+      timeline.max = audio.duration;
+      totalTime.textContent = formatTime(audio.duration);
+      applySpeed();                                  // keep the chosen speed
+    });
+
+    // While it plays, move the dot along the bar
+    let dragging = false;                            // true while you hold the dot
+    audio.addEventListener("timeupdate", function () {
+      curTime.textContent = formatTime(audio.currentTime);
+      if (!dragging) {
+        timeline.value = audio.currentTime;
+      }
+    });
+
+    // When you click or drag on the bar, jump to that time
+    timeline.addEventListener("pointerdown", function () { dragging = true; });
+    timeline.addEventListener("pointerup",   function () { dragging = false; });
+    timeline.addEventListener("input", function () {
+      audio.currentTime = Number(timeline.value);
+      curTime.textContent = formatTime(audio.currentTime);
+    });
+
+    // ===== 6. Speed buttons ( -  1x  + ) =====
+    // Settings: change these three numbers if you want different speeds
+    const SPEED_MIN  = 0.5;    // slowest speed
+    const SPEED_MAX  = 2;      // fastest speed
+    const SPEED_STEP = 0.1;    // how much each tap changes the speed
+
+    let speed = 1;             // 1 = normal speed
+
+    // Load the speed you picked last time (saved in the browser)
+    try {
+      const saved = Number(localStorage.getItem("baniSpeed"));
+      if (saved >= SPEED_MIN && saved <= SPEED_MAX) speed = saved;
+    } catch (e) {}
+
+    function applySpeed() {
+      speed = Math.round(speed * 100) / 100;         // avoids numbers like 0.7000001
+      audio.playbackRate = speed;
+      speedLabel.textContent = speed + "x";
+      slower.disabled = speed <= SPEED_MIN;          // grey out at the limits
+      faster.disabled = speed >= SPEED_MAX;
+      try { localStorage.setItem("baniSpeed", speed); } catch (e) {}
+    }
+    applySpeed();
+
+    slower.addEventListener("click", function () {
+      speed = Math.max(SPEED_MIN, speed - SPEED_STEP);
+      applySpeed();
+    });
+
+    faster.addEventListener("click", function () {
+      speed = Math.min(SPEED_MAX, speed + SPEED_STEP);
+      applySpeed();
+    });
+
+    // Tap the number in the middle to go back to normal speed
+    speedLabel.addEventListener("click", function () {
+      speed = 1;
+      applySpeed();
+    });
+
+    // ===== 7. Text size buttons ( A-  A+ ) =====
+    // Settings: change these three numbers if you want different sizes
+    const FONT_MIN  = 16;      // smallest text size (in pixels)
+    const FONT_MAX  = 80;      // biggest text size
+    const FONT_STEP = 4;       // how much each tap changes the size
+
+    // Start size: 26 on a phone, 32 on a bigger screen
+    let fontSize = window.innerWidth <= 600 ? 26 : 32;
+
+    // Load the size you picked last time (saved in the browser)
+    try {
+      const savedSize = Number(localStorage.getItem("baniFontSize"));
+      if (savedSize >= FONT_MIN && savedSize <= FONT_MAX) fontSize = savedSize;
+    } catch (e) {}
+
+    function applyFontSize() {
+      document.documentElement.style.setProperty("--lyric-size", fontSize + "px");
+      smaller.disabled = fontSize <= FONT_MIN;       // grey out at the limits
+      bigger.disabled  = fontSize >= FONT_MAX;
+      try { localStorage.setItem("baniFontSize", fontSize); } catch (e) {}
+      render();                                      // the pages must be built again
+    }
+
+    smaller.addEventListener("click", function () {
+      fontSize = Math.max(FONT_MIN, fontSize - FONT_STEP);
+      applyFontSize();
+    });
+
+    bigger.addEventListener("click", function () {
+      fontSize = Math.min(FONT_MAX, fontSize + FONT_STEP);
+      applyFontSize();
+    });
+
+    // ===== 8. Scroll percent =====
+    function updateScrollPercent() {
+      let p = 0;
+      const pages = box.querySelectorAll(".page");
+
+      if (pages.length > 0) {
+        // Two-page mode: count the pages that have come onto the screen
+        let seen = 0;
+        pages.forEach(function (pg, i) {
+          if (pg.getBoundingClientRect().top < window.innerHeight - 40) {
+            seen = i + 1;
+          }
+        });
+        p = Math.round((seen / pages.length) * 100);
+      } else {
+        // One-column mode: how far down you have scrolled
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        if (scrollable > 0) {
+          p = Math.round((window.scrollY / scrollable) * 100);
+        }
+      }
+
+      p = Math.max(0, Math.min(100, p));
+      percent.textContent = p + "%";
+      scrollLine.style.width = p + "%";
+    }
+
+    window.addEventListener("scroll", updateScrollPercent);
+
+    // ===== 9. One column / two pages button =====
+    let twoCol = false;
+
+    // Load the choice you made last time (saved in the browser)
+    try {
+      twoCol = localStorage.getItem("baniTwoCol") === "yes";
+    } catch (e) {}
+
+    // Two pages only work on a wide screen
+    function isWide() {
+      return window.innerWidth > 900;
+    }
+
+    // Put the lyric rows on the screen, in the chosen layout
+    function render() {
+      const usePages = twoCol && isWide();
+
+      if (items.length === 0) {          // lyrics not loaded yet
+        updateScrollPercent();
+        return;
+      }
+
+      hideMeaning();                     // close any open meaning box
+      box.classList.toggle("twoCol", usePages);
+      box.innerHTML = "";
+
+      if (usePages) {
+        buildPages();                    // two pages side by side
+      } else {
+        items.forEach(function (el) {    // one long column, like before
+          box.appendChild(el);
+        });
+      }
+      updateScrollPercent();
+    }
+
+    // Make a new empty page
+    function newPage() {
+      const p = document.createElement("div");
+      p.className = "page";
+      box.appendChild(p);
+      return p;
+    }
+
+    // Fill pages: each page is one screen tall. When a page is full,
+    // the next row goes onto a new page.
+    // Pages go: left, right, then the next row left, right, and so on.
+    function buildPages() {
+      const barH  = topBar.offsetHeight;
+      const pageH = Math.max(200, window.innerHeight - barH - 32);
+      document.documentElement.style.setProperty("--bar-h", barH + "px");
+      document.documentElement.style.setProperty("--page-h", pageH + "px");
+
+      let page = newPage();
+
+      items.forEach(function (el) {
+        const isGap = el.classList.contains("gap");
+        if (isGap && page.children.length === 0) return;   // no blank space at the top of a page
+
+        page.appendChild(el);
+
+        // Did this row overflow the page? Then move it to a new page.
+        if (page.scrollHeight > page.clientHeight + 1 && page.children.length > 1) {
+          page.removeChild(el);
+          page = newPage();
+          if (!isGap) page.appendChild(el);
+        }
+      });
+    }
+
+    function applyLayout() {
+      layoutBtn.textContent = twoCol ? "1 column" : "2 pages";
+      try { localStorage.setItem("baniTwoCol", twoCol ? "yes" : "no"); } catch (e) {}
+      render();
+    }
+
+    layoutBtn.addEventListener("click", function () {
+      twoCol = !twoCol;                              // switch on or off
+      applyLayout();
+      window.scrollTo(0, 0);                         // start from the top in the new layout
+    });
+
+    // Build the pages again when the window size changes
+    let resizeTimer;
+    window.addEventListener("resize", function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(render, 150);
+    });
+
+    // The Gurmukhi font changes the text height once it loads,
+    // so build the pages again when the font is ready
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(render);
+    }
+
+    // ===== 10. The meaning box (shows when you hover on the "i" icon) =====
+    // One floating box for the whole page. It sits on top of everything,
+    // so it never changes the layout and never gets cut off by a page edge.
+    const pop = document.createElement("div");
+    pop.id = "meaningPop";
+    document.body.appendChild(pop);
+
+    let pinnedIcon = null;   // the icon that was clicked (for phones, where there is no hover)
+
+    function showMeaning(icon) {
+      pop.textContent = icon.dataset.meaning;
+      pop.style.display = "block";
+
+      // Place it just under the icon, lined up with the icon's right edge
+      const r = icon.getBoundingClientRect();
+      const w = pop.offsetWidth;
+      const h = pop.offsetHeight;
+
+      let left = r.right - w;
+      left = Math.max(8, Math.min(left, window.innerWidth - w - 8));
+
+      let top = r.bottom + 8;
+      if (top + h > window.innerHeight - 8) {
+        top = r.top - h - 8;                         // not enough room below, so go above
+      }
+
+      pop.style.left = left + "px";
+      pop.style.top  = top + "px";
+    }
+
+    function hideMeaning() {
+      pop.style.display = "none";
+      pinnedIcon = null;
+    }
+
+    // Mouse moves onto the icon: show the meaning
+    box.addEventListener("mouseover", function (e) {
+      const icon = e.target.closest(".infoIcon");
+      if (icon && !pinnedIcon) showMeaning(icon);
+    });
+
+    // Mouse leaves the icon: hide it (unless it was clicked to stay open)
+    box.addEventListener("mouseout", function (e) {
+      const icon = e.target.closest(".infoIcon");
+      if (icon && !pinnedIcon) pop.style.display = "none";
+    });
+
+    // Click or tap on the icon: keep it open. Click again to close.
+    box.addEventListener("click", function (e) {
+      const icon = e.target.closest(".infoIcon");
+      if (!icon) return;
+      if (pinnedIcon === icon) {
+        hideMeaning();
+      } else {
+        pinnedIcon = icon;
+        showMeaning(icon);
+      }
+    });
+
+    // Click anywhere else, or scroll: close the box
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest(".infoIcon")) hideMeaning();
+    });
+    window.addEventListener("scroll", hideMeaning);
+
+    applyLayout();
+    applyFontSize();   // set the starting text size when the page opens
+  </script>
+</body>
+</html>
