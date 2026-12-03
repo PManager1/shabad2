@@ -201,7 +201,8 @@
     /* A line with a meaning gets a small "i" icon on its right */
     .line.hasMeaning {
       position: relative;
-      padding-right: 44px;
+      /* padding-right: 44px; */
+      padding-right: 28px;
     }
 
     .infoIcon {
@@ -209,9 +210,9 @@
       right: 0;
       top: 50%;
       transform: translateY(-50%);
-      width: 30px;
-      height: 30px;
-      line-height: 30px;
+      width: 15px;             /* was 30px */
+      height: 15px;
+      line-height: 15px;
       text-align: center;
       border-radius: 50%;
       background: #eef0fb;
@@ -219,10 +220,12 @@
       font-family: Georgia, serif;
       font-style: italic;
       font-weight: bold;
-      font-size: 17px;
+      font-size: 9px;
       cursor: help;
       user-select: none;
     }
+
+    
 
     .infoIcon:hover {
       background: #d3d8f8;
