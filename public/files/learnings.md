@@ -25,6 +25,12 @@ japji
 
 ਕੇਤੇ ਲੈ ਲੈ ਮੁਕਰੁ ਪਾਹਿ |   many ppl take from god and then they are thankless. 
 
+ਜਿਵ ਜਿਵ ਹੁਕਮੁ ਤਿਵੈ ਤਿਵ ਕਾਰ ॥  
 
+ਨਾਨਕ ਨਦਰੀ ਨਦਰਿ ਨਿਹਾਲ
+
+ਜਿਨੀ ਨਾਮੁ ਧਿਆਇਆ ਗਏ ਮਸਕਤਿ ਘਾਲਿ ॥  | those who take his name, their hardwork becomes success in this life. 
+
+ਨਾਨਕ ਤੇ ਮੁਖ ਉਜਲੇ ਕੇਤੀ ਛੁਟੀ ਨਾਲਿ ॥੧॥ | these ppl get a glow on their face, & others also get benefit from it. 
 
  ==
