@@ -21,6 +21,8 @@ japji
 
 ਮੰਨੈ ਨਾਨਕ ਭਵਹਿ ਨ ਭਿਖ  |. they dont beg 
 
+ਨਾਨਕ ਜੇ ਕੋ ਆਪੌ ਜਾਣੈ ਅਗੈ ਗਇਆ ਨ ਸੋਹੈ ॥੨੧॥ | if a person thinks he knows all and he can do all, he is screwed big time. 
+
 
 
  ==
