@@ -7,7 +7,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         player: resolve(__dirname, 'player.html'),
-        playerI: resolve(__dirname, 'player-i.html'),
+        playerI: resolve(__dirname, 'playeri.html'),
       },
     },
   },
