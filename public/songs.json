@@ -6,6 +6,14 @@
     "lyrics": "files/japji.md",
     "audio": "files/japji.mp3"
   },
+  {
+    "id": "japji",
+    "title": "Japji with meaning",
+    "subtitle": "20 pages",
+    "lyrics": "files/japjim.md",
+    "audio": "files/japji.mp3",
+    "meanings": true
+  },
    {
     "id": "JapSahib",
     "title": "Jaap Sahib",
@@ -80,14 +88,14 @@
   {
     "id": "Kvach",
     "title": "Brahm-Kvach",
-    "subtitle": "B Kvach",
+    "subtitle": "1 page",
     "lyrics": "files/Kvach.md",
-    "audio": "files/Kvach.mp3"
+    "audio": "files/kvach.mp3"
   }, 
   {
     "id": "chandi",
     "title": "chandi-no fear total bebak - wont fear to fight  ",
-    "subtitle": "chandi",
+    "subtitle": "1 page",
     "lyrics": "files/chandi.md",
     "audio": "files/chandi.mp3"
   }
