@@ -23,6 +23,8 @@ japji
 
 ਨਾਨਕ ਜੇ ਕੋ ਆਪੌ ਜਾਣੈ ਅਗੈ ਗਇਆ ਨ ਸੋਹੈ ॥੨੧॥ | if a person thinks he knows all and he can do all, he is screwed big time. 
 
+ਕੇਤੇ ਲੈ ਲੈ ਮੁਕਰੁ ਪਾਹਿ |   many ppl take from god and then they are thankless. 
+
 
 
  ==
