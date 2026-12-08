@@ -1,5 +1,11 @@
 japji 
 
+ਹੁਕਮੀ ਉਤਮੁ ਨੀਚੁ ਹੁਕਮਿ ਲਿਖਿ ਦੁਖ ਸੁਖ ਪਾਈਅਹਿ  | in his hukam somebody becoems great and somebody neech banNda hai. 
+
+ਦੇਦਾ ਦੇ ਲੈਦੇ ਥਕਿ ਪਾਹਿ ॥   | he gives but the taker feels tired of taing bc he gives so much. 
+
+ਹੁਕਮੀ ਹੁਕਮੁ ਚਲਾਏ ਰਾਹੁ ॥ |  God runs the world according to him. 
+
 ਜੇਤੀ ਸਿਰਠਿ ਉਪਾਈ ਵੇਖਾ ਵਿਣੁ ਕਰਮਾ ਕਿ ਮਿਲੈ ਲਈ ॥
  without his meher you get nothing. 
 

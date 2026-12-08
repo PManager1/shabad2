@@ -38,6 +38,15 @@
     "audio": "files/chaupai.mp3"
   },
   {
+    "id": "chaupai-meaning",
+    "title": "Chaupai with meaning",
+    "subtitle": "vairag, 8 pg",
+    "lyrics": "files/chaupaim.md",
+    "audio": "files/chaupai.mp3",
+    "meanings": true
+  },
+
+  {
     "id": "anand",
     "title": "Anand Sahib",
     "subtitle": "11 pages ",
@@ -58,7 +67,7 @@
     "id": "Rehras",
     "title": "Rehras",
     "subtitle": "Add your own details here",
-    "lyrics": "files/Rehras.md",
+    "lyrics": "files/rehras.md",
     "audio": "files/Rehras.mp3"
   }, 
 
