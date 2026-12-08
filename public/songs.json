@@ -100,8 +100,9 @@
     "id": "Kvach",
     "title": "Brahm-Kvach",
     "subtitle": "1 page",
-    "lyrics": "files/Kvach.md",
-    "audio": "files/kvach.mp3"
+    "lyrics": "files/kvachm.md",
+    "audio": "files/kvach.mp3",
+    "meanings": true
   }, 
   {
     "id": "chandi",

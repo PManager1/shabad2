@@ -246,6 +246,3 @@
 
 ਵਾਹਿਗੁਰੂ ਜੀ ਕਾ ਖ਼ਾਲਸਾ
 ਵਾਹਿਗੁਰੂ ਜੀ ਕੀ ਫ਼ਤਹਿ ||
-
-— Aarti (Aqeedat-e-Sartaaj) by Satinder Sartaaj
-https://lyrics.lol/artist/1457778-Satinder-Sartaaj/lyrics/10946090-Aarti-Aqeedat-e-Sartaaj
