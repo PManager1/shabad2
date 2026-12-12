@@ -1,13 +1,5 @@
 [
-  {
-    "id": "japji",
-    "title": "Japji",
-    "subtitle": "20 pages",
-    "lyrics": "files/japji.md",
-    "audio": "files/japji.mp3"
-  },
-  
-  {
+ {
   "id": "japji-meaning",
   "title": "Japji with meaning",
   "subtitle": "20 pages",
@@ -30,16 +22,10 @@
     "lyrics": "files/savaiye.md",
     "audio": "files/savaiye.mp3"
   }, 
-  {
-    "id": "chaupai",
-    "title": "Chaupai",
-    "subtitle": "vairag, 8 pg",
-    "lyrics": "files/chaupai.md",
-    "audio": "files/chaupai.mp3"
-  },
+  
   {
     "id": "chaupai-meaning",
-    "title": "Chaupai with meaning",
+    "title": "Chaupai- meaning",
     "subtitle": "vairag, 8 pg",
     "lyrics": "files/chaupaim.md",
     "audio": "files/chaupai.mp3",
