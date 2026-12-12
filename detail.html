@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bani Practice</title>
+<!-- favicon start -->
+
+<link rel="apple-touch-icon" sizes="180x180" href="files/favicon_io/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="files/favicon_io/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="files/favicon_io/favicon-16x16.png">
+<link rel="manifest" href="/site.webmanifest">
+
+<!-- end -->
+
+
+  <!-- Gurmukhi font from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gurmukhi:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      margin: 0;
+      background: #ffffff;
+      color: #4a4a5a;
+      font-family: "Noto Sans Gurmukhi", sans-serif;
+    }
+
+    #page {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 40px 20px 80px 20px;
+    }
+
+    h1 {
+      font-size: 28px;
+      color: #1a2a6c;
+      margin: 0 0 32px 0;
+    }
+
+    /* Each song is one link that looks like a card */
+    .card {
+      display: block;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      border-radius: 14px;
+      background: #f4f5fc;
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.15s;
+    }
+
+    .card:hover {
+      background: #d3d8f8;
+    }
+
+    .card .name {
+      font-size: 22px;
+      color: #1a2a6c;
+    }
+
+    .card .sub {
+      font-size: 15px;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="page">
+    <h1>Bani</h1>
+    <h2> Why reciting slow does more </h2>
+    <p>
+      <h3>Each syllable gets more room. </h3>Slow delivery lets you feel the vibration of each sound in your chest, throat, and head. That physical resonance gives your attention a rich, steady anchor, which is much of what makes chanting meditative. If slowing the audio also lowers the pitch, the deeper tones tend to be felt more in the body and often come across as more soothing.
+
+      To get the FULL benefits, rassa & change your life is - You need to slow the speed of the audio (to 0.8)  
+      so you can recite along with it to get the full benefits on yourself  </p>.  
+
+
+
+      <p>
+      <h3>It removes the performance pressure. </h3>Struggling to keep up creates a low-level stress response, which is the opposite of what you're after. Going slowly makes it safe to simply be in it. </p>.  
+
+       <h3> It takes less mental effort.</h3>
+       
+
+
+      <h3> Your breathing slows down. </h3> Recitation and breath are tightly linked, since you can only say so much per exhale. At a slow pace, each line stretches across a longer exhalation. Longer, slower exhales are one of the most reliable ways to shift the body toward the parasympathetic (calm) state. Breathing at roughly 5 to 6 breaths per minute, which slow chanting often lands near, is associated with higher heart rate variability and a stronger relaxation response. Fast recitation forces quick, shallow breathing, which keeps the body more activated.
+
+    <br/><br/>
+
+    
+
+  </div>
+
+  
+  <script>
+    const list = document.getElementById("list");
+
+    // Read songs.json and make one link for each song
+    fetch("songs.json")
+      .then(function (res) {
+        if (!res.ok) throw new Error("songs.json not found");
+        return res.json();
+      })
+      .then(function (songs) {
+        list.innerHTML = "";
+
+        songs.forEach(function (song) {
+          const link = document.createElement("a");
+          link.className = "card";
+          // The link carries the song id, like: player.html?song=aarti
+          link.href = "player.html?song=" + encodeURIComponent(song.id);
+
+          const name = document.createElement("div");
+          name.className = "name";
+          name.textContent = song.title;
+          link.appendChild(name);
+
+          if (song.subtitle) {
+            const sub = document.createElement("div");
+            sub.className = "sub";
+            sub.textContent = song.subtitle;
+            link.appendChild(sub);
+          }
+
+          list.appendChild(link);
+        });
+      })
+      .catch(function () {
+        list.textContent = "Could not load songs.json. Make sure you opened this page through a local server.";
+      });
+  </script>
+</body>
+</html>
