@@ -70,7 +70,22 @@
     "lyrics": "files/rehras.md",
     "audio": "files/Rehras.mp3"
   }, 
-
+  {
+    "id": "Kvach",
+    "title": "Brahm-Kvach",
+    "subtitle": "1 page",
+    "lyrics": "files/kvachm.md",
+    "audio": "files/kvach.mp3",
+    "meanings": true
+  }, 
+  {
+    "id": "chandi",
+    "title": "chandi-no fear total bebak - wont fear to fight  ",
+    "subtitle": "4.5 pages",
+    "lyrics": "files/chandim.md",
+    "audio": "files/chandi.mp3",
+    "meanings": true
+  },
 
    {
     "id": "===========",
@@ -95,21 +110,6 @@
     "subtitle": "sukhmani",
     "lyrics": "files/sukhmani.md",
     "audio": "files/sukhmani.mp3"
-  }, 
-  {
-    "id": "Kvach",
-    "title": "Brahm-Kvach",
-    "subtitle": "1 page",
-    "lyrics": "files/kvachm.md",
-    "audio": "files/kvach.mp3",
-    "meanings": true
-  }, 
-  {
-    "id": "chandi",
-    "title": "chandi-no fear total bebak - wont fear to fight  ",
-    "subtitle": "1 page",
-    "lyrics": "files/chandim.md",
-    "audio": "files/chandi.mp3",
-    "meanings": true
   }
+  
 ]
