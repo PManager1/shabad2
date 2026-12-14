@@ -34,7 +34,18 @@ https://www.youtube.com/watch?v=l3Rv6MD-GoQ
 DO CHopayi very slow slow, each word 
 Aanand bohot aayega. 
 130 - kaam krodh... all are dooor. 
+215 - never read chopayi sahib with kaali / 
 
 
+https://youtu.be/XbsRDDPFRak?t=322
+515 - The biggest Daan is to help others learn and understand Gurbani. 
+
+
+BaniPath.com
+
+SingBani.com
+
+
+Gurbanilive.com
 
 
