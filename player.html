@@ -125,8 +125,17 @@
       padding-bottom: 8px;
     }
 
-    #layoutGroup {
+       #leftGroup {
+      display: flex;
+      align-items: center;
+      gap: 6px;
       justify-self: start;
+    }
+
+    /* A button that is turned on (the Repeat button) */
+    .smallBtn.on {
+      background: #1a2a6c;
+      color: #ffffff;
     }
 
     #transport {
@@ -311,8 +320,11 @@
     </div>
 
     <div id="row3">
-      <div id="layoutGroup">
-        <button id="layoutBtn" class="smallBtn" title="Switch between one column and two pages side by side">2 pages</button>
+       <div id="leftGroup">
+        <button id="repeatBtn" class="smallBtn" title="Repeat this song">Repeat</button>
+        <div id="layoutGroup">
+          <button id="layoutBtn" class="smallBtn" title="Switch between one column and two pages side by side">2 pages</button>
+        </div>
       </div>
       <div id="transport">
         <button id="back15"  class="smallBtn" title="Back 15 seconds">-15s</button>
@@ -755,6 +767,28 @@
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(render);
     }
+
+        // ===== 10. Repeat button =====
+    const repeatBtn = document.getElementById("repeatBtn");
+    let repeatOn = false;
+
+    // Load the choice you made last time (saved in the browser)
+    try {
+      repeatOn = localStorage.getItem("baniRepeat") === "yes";
+    } catch (e) {}
+
+    function applyRepeat() {
+      audio.loop = repeatOn;                         // true = the song starts again by itself
+      repeatBtn.classList.toggle("on", repeatOn);    // blue when on
+      try { localStorage.setItem("baniRepeat", repeatOn ? "yes" : "no"); } catch (e) {}
+    }
+
+    repeatBtn.addEventListener("click", function () {
+      repeatOn = !repeatOn;                          // switch on or off
+      applyRepeat();
+    });
+
+    applyRepeat();
 
     applyLayout();
     applyFontSize();   // set the starting text size when the page opens
