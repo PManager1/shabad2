@@ -48,7 +48,13 @@
     "lyrics": "files/aarti.md",
     "audio": "files/aarti.mp3"
   }, 
-
+  {
+    "id": "rakhia",
+    "title": "Rakhia-de-shabad",
+    "subtitle": "1.5 page",
+    "lyrics": "files/rakhia.md",
+    "audio": "files/rakhia.mp3"
+  },
   {
     "id": "Rehras",
     "title": "Rehras",
@@ -59,7 +65,7 @@
   {
     "id": "Kvach",
     "title": "Brahm-Kvach",
-    "subtitle": "1 page",
+    "subtitle": "1 page, Protection from Fear and Negativity:, Peaceful Sleep and Nighttime Reflection, n surrender to divine",
     "lyrics": "files/kvachm.md",
     "audio": "files/kvach.mp3",
     "meanings": true
@@ -86,13 +92,6 @@
   {
     "id": "sukhmani",
     "title": "Sukhmani",
-    "subtitle": "sukhmani",
-    "lyrics": "files/sukhmani.md",
-    "audio": "files/sukhmani.mp3"
-  }, 
-  {
-    "id": "rakhia",
-    "title": "Rakhia-de-shabad",
     "subtitle": "sukhmani",
     "lyrics": "files/sukhmani.md",
     "audio": "files/sukhmani.mp3"
