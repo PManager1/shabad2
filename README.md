@@ -29,7 +29,10 @@ Gurubani is alive,
 https://www.youtube.com/watch?v=3sZVwG4rYXQ
 
 
-DO CHopayi very slow slow, each word 
+
 https://www.youtube.com/watch?v=l3Rv6MD-GoQ
+DO CHopayi very slow slow, each word 
+Aanand bohot aayega. 
+
 
 
