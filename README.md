@@ -41,6 +41,21 @@ https://youtu.be/XbsRDDPFRak?t=322
 515 - The biggest Daan is to help others learn and understand Gurbani. 
 
 
+https://youtu.be/ZyQfo6Vz4fg?t=510
+>> Bookhe bhajan na hove,  its not being hungry you can 
+856-  Bade mere sahib gehar. ghanbir. 
+
+1450 -  It takes like a year or so but once the kirya starts, 
+1610 - how are they able to do 20-30 japji a day ?
+
+https://youtu.be/ZyQfo6Vz4fg?t=1701
+>> How to kanth japji , do few lines 
+3400 - arth da jroor dhyan rakhna , and 
+DONT LET YOUR MIND GO OTHER PLACES 
+
+
+
+
 BaniPath.com
 
 SingBani.com
