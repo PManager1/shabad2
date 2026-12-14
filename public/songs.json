@@ -51,21 +51,21 @@
   {
     "id": "rakhia",
     "title": "Rakhia-de-shabad",
-    "subtitle": "1.5 page",
+    "subtitle": "(Needs fix) 1.5 page. Protection from Fear and Negativity:, Peaceful Sleep and Nighttime Reflection, n surrender to divine",
     "lyrics": "files/rakhia.md",
     "audio": "files/rakhia.mp3"
   },
   {
     "id": "Rehras",
     "title": "Rehras",
-    "subtitle": "Add your own details here",
+    "subtitle": "18 pages ",
     "lyrics": "files/rehras.md",
     "audio": "files/Rehras.mp3"
   }, 
   {
     "id": "Kvach",
     "title": "Brahm-Kvach",
-    "subtitle": "1 page, Protection from Fear and Negativity:, Peaceful Sleep and Nighttime Reflection, n surrender to divine",
+    "subtitle": "1 page, ",
     "lyrics": "files/kvachm.md",
     "audio": "files/kvach.mp3",
     "meanings": true
