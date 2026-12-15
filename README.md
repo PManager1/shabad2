@@ -53,6 +53,21 @@ https://youtu.be/ZyQfo6Vz4fg?t=1701
 3400 - arth da jroor dhyan rakhna , and 
 DONT LET YOUR MIND GO OTHER PLACES 
 
+https://youtu.be/IAcOvKPFiLk?t=654
+Continue 
+
+
+204- https://youtu.be/-2f8cgX9imE
+We need to go sit in guru Ghar, and talk to guru ji.  
+600 -  Do Prabh ka Simran Ridh sidh, No nidh. 
+Prabh ka Simran. More its kita kraya ( toona ) , it’s his personal experience. 
+
+
+
+
+
+
+
 
 
 

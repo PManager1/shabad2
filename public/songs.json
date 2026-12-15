@@ -41,7 +41,16 @@
     "audio": "files/anand.mp3"
   }, 
   
+  
  
+  {
+    "id": "Thir ghar",
+    "title": "thir ghar",
+    "subtitle": "1 pages - he said this is Bomb, he will open up your bla bla",
+    "lyrics": "files/thirghar.md",
+    "audio": "files/thirghar.mp3"
+  }, 
+  
   {
     "id": "aarti",
     "title": "Aarti",
