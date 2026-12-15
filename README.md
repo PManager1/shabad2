@@ -64,6 +64,10 @@ Prabh ka Simran. More its kita kraya ( toona ) , it’s his personal experience.
 
 
 
+https://youtu.be/IAcOvKPFiLk?t=110
+mom why are some ppl still unhappy even afte bani & amrit ?
+bc of ninda - MOM 
+
 
 
 
