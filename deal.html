@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pretty House & Terms Deal Analyzer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'media',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Custom subtle range slider styling */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 0.45rem;
+      border-radius: 9999px;
+      background: #cbd5e1;
+    }
+    @media (prefers-color-scheme: dark) {
+      input[type="range"]::-webkit-slider-runnable-track {
+        background: #334155;
+      }
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -5px;
+      background-color: #2563eb;
+      height: 1.15rem;
+      width: 1.15rem;
+      border-radius: 9999px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+    /* Remove number input spinners for cleaner financial input look */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-blue-600 selection:text-white">
+  <!-- Main Container -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+    <!-- Top Header -->
+    <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-6 border-b border-slate-200 dark:border-slate-800">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase bg-blue-100 text-blue-800 dark:bg-blue-950/80 dark:text-blue-300 mb-2">
+          <span>Terms &amp; Subject-To Deal Desk</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          Pretty House Deal Analyzer
+        </h1>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+          Instant equity diagnosis, LTV breakdown, and monthly spread calculator for low-rehab terms deals.
+        </p>
+      </div>
+
+      <!-- Quick Action Buttons -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <button
+          id="btnResetExample"
+          type="button"
+          class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white shadow-sm transition cursor-pointer"
+        >
+          Reset to Example
+        </button>
+        <button
+          id="btnClearInputs"
+          type="button"
+          class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 shadow-sm transition cursor-pointer"
+        >
+          Clear Inputs
+        </button>
+        <button
+          id="btnCopySummary"
+          type="button"
+          class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white border border-transparent dark:border-slate-700 shadow-sm transition cursor-pointer"
+        >
+          Copy Summary
+        </button>
+      </div>
+    </header>
+
+    <!-- Toast Notification Banner (Replaces alert()) -->
+    <div
+      id="toastBanner"
+      role="status"
+      aria-live="polite"
+      class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-sm font-medium shadow-lg border border-slate-700"
+    >
+      Deal summary copied to clipboard.
+    </div>
+
+    <!-- Main Dashboard Grid -->
+    <main class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+      <!-- LEFT COLUMN: Core Property & Loan Inputs (5 cols) -->
+      <section class="lg:col-span-5 space-y-6">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-5">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900 dark:text-white">Minimum Deal Inputs</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                Updates automatically as you type
+              </p>
+            </div>
+            <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+              5 Core Numbers
+            </span>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Ask Price -->
+            <div>
+              <label for="askPrice" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                Seller Ask Price
+              </label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 font-semibold">$</span>
+                <input
+                  id="askPrice"
+                  type="number"
+                  min="0"
+                  step="1000"
+                  value="360000"
+                  placeholder="360000"
+                  class="w-full pl-8 pr-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                />
+              </div>
+            </div>
+
+            <!-- Comps Value (ARV) -->
+            <div>
+              <label for="compsValue" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                Comps Value (ARV)
+              </label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 font-semibold">$</span>
+                <input
+                  id="compsValue"
+                  type="number"
+                  min="0"
+                  step="1000"
+                  value="370000"
+                  placeholder="370000"
+                  class="w-full pl-8 pr-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                />
+              </div>
+            </div>
+
+            <!-- Underlying Loan Balance -->
+            <div>
+              <label for="loanBalance" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                Balance on the Loan
+              </label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 font-semibold">$</span>
+                <input
+                  id="loanBalance"
+                  type="number"
+                  min="0"
+                  step="1000"
+                  value="355000"
+                  placeholder="355000"
+                  class="w-full pl-8 pr-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                />
+              </div>
+            </div>
+
+            <!-- Monthly Payment (PITI) -->
+            <div>
+              <label for="monthlyPayment" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                Monthly Payment (PITI)
+              </label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 font-semibold">$</span>
+                <input
+                  id="monthlyPayment"
+                  type="number"
+                  min="0"
+                  step="50"
+                  value="3180"
+                  placeholder="3180"
+                  class="w-full pl-8 pr-16 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                />
+                <span class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-xs font-medium text-slate-400">/ mo</span>
+              </div>
+            </div>
+
+            <!-- Area Market Rent -->
+            <div>
+              <label for="marketRent" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                Area Market Rent
+              </label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 font-semibold">$</span>
+                <input
+                  id="marketRent"
+                  type="number"
+                  min="0"
+                  step="50"
+                  value="2700"
+                  placeholder="2700"
+                  class="w-full pl-8 pr-16 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                />
+                <span class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-xs font-medium text-slate-400">/ mo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Optional What-If Sandwich Lease-Option Simulator -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-base font-bold text-slate-900 dark:text-white">
+                "What-If" Tenant-Buyer Simulator
+              </h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">
+                Test a Sandwich Lease-Option exit to close the monthly gap
+              </p>
+            </div>
+            <button
+              id="btnToggleWhatIf"
+              type="button"
+              aria-expanded="true"
+              class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition cursor-pointer"
+            >
+              Hide
+            </button>
+          </div>
+
+          <div id="whatIfPanel" class="space-y-4 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <!-- Tenant-Buyer Monthly Payment Slider + Input -->
+            <div>
+              <div class="flex items-center justify-between text-sm mb-1">
+                <label for="tbMonthlyPayment" class="font-medium text-slate-700 dark:text-slate-300">
+                  Tenant-Buyer Monthly Payment
+                </label>
+                <span id="tbMonthlyDisplay" class="font-bold text-blue-600 dark:text-blue-400">$3,480 / mo</span>
+              </div>
+              <input
+                id="tbMonthlyPayment"
+                type="range"
+                min="1500"
+                max="6000"
+                step="25"
+                value="3480"
+                class="w-full"
+              />
+              <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                <span>$1,500</span>
+                <span id="tbSliderBreakevenHint">Break-even: $3,180</span>
+                <span>$6,000</span>
+              </div>
+            </div>
+
+            <!-- Non-Refundable Option Deposit Slider + Input -->
+            <div>
+              <div class="flex items-center justify-between text-sm mb-1">
+                <label for="optionDeposit" class="font-medium text-slate-700 dark:text-slate-300">
+                  Non-Refundable Option Deposit
+                </label>
+                <span id="optionDepositDisplay" class="font-bold text-emerald-600 dark:text-emerald-400">$15,000</span>
+              </div>
+              <input
+                id="optionDeposit"
+                type="range"
+                min="0"
+                max="50000"
+                step="500"
+                value="15000"
+                class="w-full"
+              />
+              <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                <span>$0</span>
+                <span>$25,000</span>
+                <span>$50,000</span>
+              </div>
+            </div>
+
+            <!-- Simulated Result Summary Box -->
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 grid grid-cols-2 gap-3">
+              <div>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Simulated Monthly Spread</p>
+                <p id="simMonthlySpread" class="text-base font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">
+                  +$300 / mo
+                </p>
+              </div>
+              <div>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Year 1 Cash (Deposit + Spread)</p>
+                <p id="simYearOneCash" class="text-base font-extrabold text-slate-900 dark:text-white mt-0.5">
+                  $18,600
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: Diagnosis, Equity Banner & Metrics (7 cols) -->
+      <section class="lg:col-span-7 space-y-6">
+        <!-- 1. Prominent Equity Status Diagnosis Banner -->
+        <div
+          id="equityBanner"
+          class="rounded-2xl border-2 p-5 sm:p-6 shadow-sm transition-colors bg-amber-50/90 border-amber-400 dark:bg-amber-950/30 dark:border-amber-600/70"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span
+                id="equityStatusBadge"
+                class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-amber-500 text-white shadow-xs"
+              >
+                LOW EQUITY HOUSE
+              </span>
+              <span id="ltvPill" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-white/80 dark:bg-slate-900/80 text-slate-800 dark:text-slate-200 border border-amber-300/70 dark:border-amber-700/60">
+                95.9% LTV
+              </span>
+            </div>
+            <span id="equityDollarHeadline" class="text-lg sm:text-xl font-extrabold text-amber-900 dark:text-amber-300">
+              $15,000 Equity (4.1%)
+            </span>
+          </div>
+
+          <p id="equityDiagnosisText" class="mt-3 text-sm sm:text-[15px] leading-relaxed text-slate-800 dark:text-slate-200 font-medium">
+            This property has <strong>$15,000</strong> in gross equity relative to Comps ($370,000) and only <strong>$5,000</strong> above the loan balance at the Seller's Ask Price ($360,000). At 95.9% LTV, realtor commissions and closing costs can easily wipe out thin equity.
+          </p>
+
+          <!-- Visual Equity vs Loan Bar -->
+          <div class="mt-4">
+            <div class="flex justify-between text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">
+              <span id="barLoanLabel">Loan Balance: $355,000 (95.9%)</span>
+              <span id="barEquityLabel">Gross Equity: $15,000 (4.1%)</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden flex">
+              <div
+                id="barLoanFill"
+                style="width: 95.9%"
+                class="bg-slate-700 dark:bg-slate-500 h-full transition-all duration-300"
+              ></div>
+              <div
+                id="barEquityFill"
+                style="width: 4.1%"
+                class="bg-amber-500 h-full transition-all duration-300"
+              ></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Core Key Performance Metrics Grid (4 Cards) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Card A: Gross Equity at Comps -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Equity at Comps (ARV)
+              </span>
+              <span id="cardCompsEqPct" class="text-xs font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+                4.1%
+              </span>
+            </div>
+            <p id="cardCompsEqDollar" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-2">
+              $15,000
+            </p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              Comps Value minus Loan Balance
+            </p>
+          </div>
+
+          <!-- Card B: Equity at Ask Price -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Equity at Ask Price
+              </span>
+              <span id="cardAskDiscount" class="text-xs font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                $10k below ARV
+              </span>
+            </div>
+            <p id="cardAskEqDollar" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-2">
+              $5,000
+            </p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              Seller Ask minus Loan Balance
+            </p>
+          </div>
+
+          <!-- Card C: Monthly Cashflow Spread -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Monthly Rent Spread
+              </span>
+              <span id="cardAnnualSpread" class="text-xs font-bold px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300">
+                -$5,760 / yr
+              </span>
+            </div>
+            <p id="cardMonthlySpread" class="text-2xl sm:text-3xl font-extrabold text-rose-600 dark:text-rose-400 mt-2">
+              -$480 / mo
+            </p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              Area Rent minus Underlying Payment
+            </p>
+          </div>
+
+          <!-- Card D: Target Tenant-Buyer Payment -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Target Tenant-Buyer Pmt
+              </span>
+              <span id="cardBreakevenTag" class="text-xs font-bold px-2 py-0.5 rounded-md bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">
+                Min $3,180/mo
+              </span>
+            </div>
+            <p id="cardTargetPayment" class="text-2xl sm:text-3xl font-extrabold text-blue-600 dark:text-blue-400 mt-2">
+              $3,480 – $3,680
+            </p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              Break-even + $300 to $500/mo spread
+            </p>
+          </div>
+        </div>
+
+        <!-- 3. Pretty House Strategy & Verdict Breakdown -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100 dark:border-slate-800">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+                Pretty House &amp; Terms Deal Verdict
+              </h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">
+                Actionable structuring notes based on your current inputs
+              </p>
+            </div>
+            <span
+              id="cashflowStatusBadge"
+              class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300"
+            >
+              Negative Spread (-$480/mo)
+            </span>
+          </div>
+
+          <ul id="verdictList" class="mt-4 space-y-3 text-sm text-slate-700 dark:text-slate-300">
+            <!-- Populated dynamically by JS -->
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Default example values matching user's deal
+      const DEFAULT_DEAL = {
+        askPrice: 360000,
+        compsValue: 370000,
+        loanBalance: 355000,
+        monthlyPayment: 3180,
+        marketRent: 2700,
+        optionDeposit: 15000,
+      };
+
+      // DOM element references
+      const inputs = {
+        askPrice: document.getElementById('askPrice'),
+        compsValue: document.getElementById('compsValue'),
+        loanBalance: document.getElementById('loanBalance'),
+        monthlyPayment: document.getElementById('monthlyPayment'),
+        marketRent: document.getElementById('marketRent'),
+        tbMonthlyPayment: document.getElementById('tbMonthlyPayment'),
+        optionDeposit: document.getElementById('optionDeposit'),
+      };
+
+      const ui = {
+        equityBanner: document.getElementById('equityBanner'),
+        equityStatusBadge: document.getElementById('equityStatusBadge'),
+        ltvPill: document.getElementById('ltvPill'),
+        equityDollarHeadline: document.getElementById('equityDollarHeadline'),
+        equityDiagnosisText: document.getElementById('equityDiagnosisText'),
+        barLoanLabel: document.getElementById('barLoanLabel'),
+        barEquityLabel: document.getElementById('barEquityLabel'),
+        barLoanFill: document.getElementById('barLoanFill'),
+        barEquityFill: document.getElementById('barEquityFill'),
+
+        cardCompsEqPct: document.getElementById('cardCompsEqPct'),
+        cardCompsEqDollar: document.getElementById('cardCompsEqDollar'),
+        cardAskDiscount: document.getElementById('cardAskDiscount'),
+        cardAskEqDollar: document.getElementById('cardAskEqDollar'),
+        cardAnnualSpread: document.getElementById('cardAnnualSpread'),
+        cardMonthlySpread: document.getElementById('cardMonthlySpread'),
+        cardBreakevenTag: document.getElementById('cardBreakevenTag'),
+        cardTargetPayment: document.getElementById('cardTargetPayment'),
+
+        cashflowStatusBadge: document.getElementById('cashflowStatusBadge'),
+        verdictList: document.getElementById('verdictList'),
+
+        tbMonthlyDisplay: document.getElementById('tbMonthlyDisplay'),
+        tbSliderBreakevenHint: document.getElementById('tbSliderBreakevenHint'),
+        optionDepositDisplay: document.getElementById('optionDepositDisplay'),
+        simMonthlySpread: document.getElementById('simMonthlySpread'),
+        simYearOneCash: document.getElementById('simYearOneCash'),
+
+        btnResetExample: document.getElementById('btnResetExample'),
+        btnClearInputs: document.getElementById('btnClearInputs'),
+        btnCopySummary: document.getElementById('btnCopySummary'),
+        btnToggleWhatIf: document.getElementById('btnToggleWhatIf'),
+        whatIfPanel: document.getElementById('whatIfPanel'),
+        toastBanner: document.getElementById('toastBanner'),
+      };
+
+      let userAdjustedTbSlider = false;
+      let latestSummaryText = '';
+
+      // Currency & number formatters
+      const currencyFormatter = new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: 'USD',
+        maximumFractionDigits: 0,
+      });
+
+      function formatCurrency(val) {
+        if (!Number.isFinite(val)) return '$0';
+        const rounded = Math.round(val);
+        if (rounded < 0) {
+          return '-' + currencyFormatter.format(Math.abs(rounded));
+        }
+        return currencyFormatter.format(rounded);
+      }
+
+      function formatSignedCurrency(val) {
+        if (!Number.isFinite(val) || Math.round(val) === 0) return '$0';
+        const rounded = Math.round(val);
+        return rounded > 0
+          ? '+' + currencyFormatter.format(rounded)
+          : '-' + currencyFormatter.format(Math.abs(rounded));
+      }
+
+      function parseInput(el) {
+        const num = parseFloat(el.value);
+        return Number.isFinite(num) && num >= 0 ? num : 0;
+      }
+
+      function showToast(message) {
+        ui.toastBanner.textContent = message;
+        ui.toastBanner.classList.remove('hidden');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          ui.toastBanner.classList.add('hidden');
+        }, 2600);
+      }
+
+      // Main calculation & UI update routine
+      function calculateAndRender() {
+        try {
+          const askPrice = parseInput(inputs.askPrice);
+          const compsValue = parseInput(inputs.compsValue);
+          const loanBalance = parseInput(inputs.loanBalance);
+          const monthlyPayment = parseInput(inputs.monthlyPayment);
+          const marketRent = parseInput(inputs.marketRent);
+
+          // Core equity & LTV formulas
+          const equityAtComps = compsValue - loanBalance;
+          const equityAtAsk = askPrice - loanBalance;
+          const askVsCompsDiff = compsValue - askPrice;
+          const equityPercent = compsValue > 0 ? (equityAtComps / compsValue) * 100 : 0;
+          const ltvPercent = compsValue > 0 ? (loanBalance / compsValue) * 100 : 0;
+
+          // Cashflow spread formulas
+          const monthlySpread = marketRent - monthlyPayment;
+          const annualSpread = monthlySpread * 12;
+
+          // Target tenant-buyer monthly payment (+$300 to +$500 spread over underlying payment)
+          const minBreakeven = monthlyPayment;
+          const targetLow = monthlyPayment > 0 ? monthlyPayment + 300 : 0;
+          const targetHigh = monthlyPayment > 0 ? monthlyPayment + 500 : 0;
+
+          // Classify equity tier
+          let equityTier = 'LOW'; // LOW | MODERATE | HIGH | NEGATIVE
+          if (compsValue === 0 && loanBalance === 0) {
+            equityTier = 'EMPTY';
+          } else if (equityAtComps < 0) {
+            equityTier = 'NEGATIVE';
+          } else if (equityPercent < 10 || equityAtComps < 20000) {
+            equityTier = 'LOW';
+          } else if (equityPercent < 20) {
+            equityTier = 'MODERATE';
+          } else {
+            equityTier = 'HIGH';
+          }
+
+          // Update Equity Status Banner styling & text
+          ui.equityBanner.className = 'rounded-2xl border-2 p-5 sm:p-6 shadow-sm transition-colors';
+          ui.equityStatusBadge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider text-white shadow-xs';
+          ui.barEquityFill.className = 'h-full transition-all duration-300';
+
+          if (equityTier === 'EMPTY') {
+            ui.equityBanner.classList.add('bg-slate-100', 'border-slate-300', 'dark:bg-slate-900', 'dark:border-slate-700');
+            ui.equityStatusBadge.classList.add('bg-slate-600');
+            ui.equityStatusBadge.textContent = 'ENTER PROPERTY DATA';
+            ui.equityDollarHeadline.className = 'text-lg sm:text-xl font-extrabold text-slate-700 dark:text-slate-300';
+            ui.equityDollarHeadline.textContent = '$0 Equity (0.0%)';
+            ui.equityDiagnosisText.innerHTML = 'Enter the Comps Value, Ask Price, and Loan Balance on the left to diagnose equity depth and monthly cashflow.';
+            ui.barEquityFill.classList.add('bg-slate-400');
+          } else if (equityTier === 'NEGATIVE') {
+            ui.equityBanner.classList.add('bg-rose-50/90', 'border-rose-500', 'dark:bg-rose-950/30', 'dark:border-rose-600');
+            ui.equityStatusBadge.classList.add('bg-rose-600');
+            ui.equityStatusBadge.textContent = 'OVER-LEVERAGED / NEGATIVE EQUITY';
+            ui.equityDollarHeadline.className = 'text-lg sm:text-xl font-extrabold text-rose-700 dark:text-rose-300';
+            ui.equityDollarHeadline.textContent = `${formatCurrency(equityAtComps)} Equity (${equityPercent.toFixed(1)}%)`;
+            ui.equityDiagnosisText.innerHTML = `Warning: The loan balance (<strong>${formatCurrency(loanBalance)}</strong>) exceeds Comps Value (<strong>${formatCurrency(compsValue)}</strong>) by <strong>${formatCurrency(Math.abs(equityAtComps))}</strong> (${ltvPercent.toFixed(1)}% LTV). Traditional resale is underwater unless negotiated via short sale or long-term principal paydown.`;
+            ui.barEquityFill.classList.add('bg-rose-500');
+          } else if (equityTier === 'LOW') {
+            ui.equityBanner.classList.add('bg-amber-50/90', 'border-amber-400', 'dark:bg-amber-950/30', 'dark:border-amber-600/70');
+            ui.equityStatusBadge.classList.add('bg-amber-500');
+            ui.equityStatusBadge.textContent = 'LOW EQUITY HOUSE';
+            ui.equityDollarHeadline.className = 'text-lg sm:text-xl font-extrabold text-amber-900 dark:text-amber-300';
+            ui.equityDollarHeadline.textContent = `${formatCurrency(equityAtComps)} Equity (${equityPercent.toFixed(1)}%)`;
+            ui.equityDiagnosisText.innerHTML = `Low-equity alert: There is <strong>${formatCurrency(equityAtComps)}</strong> in gross equity relative to Comps (<strong>${formatCurrency(compsValue)}</strong>) and <strong>${formatCurrency(equityAtAsk)}</strong> above the loan at the Seller's Ask Price (<strong>${formatCurrency(askPrice)}</strong>). At <strong>${ltvPercent.toFixed(1)}% LTV</strong>, selling commissions and closing costs can easily absorb this cushion.`;
+            ui.barEquityFill.classList.add('bg-amber-500');
+          } else if (equityTier === 'MODERATE') {
+            ui.equityBanner.classList.add('bg-blue-50/90', 'border-blue-400', 'dark:bg-blue-950/30', 'dark:border-blue-600/70');
+            ui.equityStatusBadge.classList.add('bg-blue-600');
+            ui.equityStatusBadge.textContent = 'MODERATE EQUITY';
+            ui.equityDollarHeadline.className = 'text-lg sm:text-xl font-extrabold text-blue-900 dark:text-blue-300';
+            ui.equityDollarHeadline.textContent = `${formatCurrency(equityAtComps)} Equity (${equityPercent.toFixed(1)}%)`;
+            ui.equityDiagnosisText.innerHTML = `Moderate equity cushion: The property holds <strong>${formatCurrency(equityAtComps)}</strong> in gross equity to Comps (<strong>${equityPercent.toFixed(1)}%</strong> equity / <strong>${ltvPercent.toFixed(1)}%</strong> LTV), leaving <strong>${formatCurrency(equityAtAsk)}</strong> above the loan at the Seller's Ask Price.`;
+            ui.barEquityFill.classList.add('bg-blue-500');
+          } else {
+            ui.equityBanner.classList.add('bg-emerald-50/90', 'border-emerald-400', 'dark:bg-emerald-950/30', 'dark:border-emerald-600/70');
+            ui.equityStatusBadge.classList.add('bg-emerald-600');
+            ui.equityStatusBadge.textContent = 'HIGH EQUITY HOUSE';
+            ui.equityDollarHeadline.className = 'text-lg sm:text-xl font-extrabold text-emerald-900 dark:text-emerald-300';
+            ui.equityDollarHeadline.textContent = `${formatCurrency(equityAtComps)} Equity (${equityPercent.toFixed(1)}%)`;
+            ui.equityDiagnosisText.innerHTML = `Strong equity position: There is <strong>${formatCurrency(equityAtComps)}</strong> in gross equity relative to Comps (<strong>${equityPercent.toFixed(1)}%</strong> equity / <strong>${ltvPercent.toFixed(1)}%</strong> LTV), giving solid backend protection and exit flexibility.`;
+            ui.barEquityFill.classList.add('bg-emerald-500');
+          }
+
+          // Update LTV pill & progress bar
+          ui.ltvPill.textContent = `${ltvPercent.toFixed(1)}% LTV`;
+          const clampedLoanBar = Math.max(0, Math.min(100, ltvPercent));
+          const clampedEquityBar = Math.max(0, Math.min(100 - clampedLoanBar, equityPercent));
+          ui.barLoanFill.style.width = `${clampedLoanBar}%`;
+          ui.barEquityFill.style.width = `${clampedEquityBar}%`;
+          ui.barLoanLabel.textContent = `Loan Balance: ${formatCurrency(loanBalance)} (${ltvPercent.toFixed(1)}%)`;
+          ui.barEquityLabel.textContent = `Gross Equity: ${formatCurrency(equityAtComps)} (${equityPercent.toFixed(1)}%)`;
+
+          // Update 4 Metric Cards
+          ui.cardCompsEqDollar.textContent = formatCurrency(equityAtComps);
+          ui.cardCompsEqPct.textContent = `${equityPercent.toFixed(1)}%`;
+
+          ui.cardAskEqDollar.textContent = formatCurrency(equityAtAsk);
+          if (askVsCompsDiff > 0) {
+            ui.cardAskDiscount.textContent = `${formatCurrency(askVsCompsDiff)} below ARV`;
+          } else if (askVsCompsDiff < 0) {
+            ui.cardAskDiscount.textContent = `${formatCurrency(Math.abs(askVsCompsDiff))} above ARV`;
+          } else {
+            ui.cardAskDiscount.textContent = 'At ARV';
+          }
+
+          ui.cardMonthlySpread.textContent = `${formatSignedCurrency(monthlySpread)} / mo`;
+          ui.cardAnnualSpread.textContent = `${formatSignedCurrency(annualSpread)} / yr`;
+
+          // Color code monthly spread card
+          ui.cardMonthlySpread.className = 'text-2xl sm:text-3xl font-extrabold mt-2';
+          ui.cardAnnualSpread.className = 'text-xs font-bold px-2 py-0.5 rounded-md';
+          if (monthlySpread > 0) {
+            ui.cardMonthlySpread.classList.add('text-emerald-600', 'dark:text-emerald-400');
+            ui.cardAnnualSpread.classList.add('bg-emerald-100', 'text-emerald-800', 'dark:bg-emerald-950', 'dark:text-emerald-300');
+          } else if (monthlySpread < 0) {
+            ui.cardMonthlySpread.classList.add('text-rose-600', 'dark:text-rose-400');
+            ui.cardAnnualSpread.classList.add('bg-rose-100', 'text-rose-800', 'dark:bg-rose-950', 'dark:text-rose-300');
+          } else {
+            ui.cardMonthlySpread.classList.add('text-slate-900', 'dark:text-white');
+            ui.cardAnnualSpread.classList.add('bg-slate-100', 'text-slate-700', 'dark:bg-slate-800', 'dark:text-slate-300');
+          }
+
+          ui.cardBreakevenTag.textContent = `Min ${formatCurrency(minBreakeven)}/mo`;
+          ui.cardTargetPayment.textContent = monthlyPayment > 0
+            ? `${formatCurrency(targetLow)} – ${formatCurrency(targetHigh)}`
+            : '$0';
+
+          // Update Cashflow Badge & Actionable Verdict List
+          ui.cashflowStatusBadge.className = 'px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide';
+          if (monthlySpread > 0) {
+            ui.cashflowStatusBadge.classList.add('bg-emerald-100', 'text-emerald-800', 'dark:bg-emerald-950', 'dark:text-emerald-300');
+            ui.cashflowStatusBadge.textContent = `Positive Spread (${formatSignedCurrency(monthlySpread)}/mo)`;
+          } else if (monthlySpread < 0) {
+            ui.cashflowStatusBadge.classList.add('bg-rose-100', 'text-rose-800', 'dark:bg-rose-950', 'dark:text-rose-300');
+            ui.cashflowStatusBadge.textContent = `Negative Spread (${formatSignedCurrency(monthlySpread)}/mo)`;
+          } else {
+            ui.cashflowStatusBadge.classList.add('bg-slate-100', 'text-slate-800', 'dark:bg-slate-800', 'dark:text-slate-200');
+            ui.cashflowStatusBadge.textContent = 'Break-Even ($0/mo)';
+          }
+
+          const bullets = [];
+
+          // Bullet 1: Anchor offer logic
+          if (askPrice > loanBalance && equityAtAsk <= 15000) {
+            bullets.push(
+              `<strong>Anchor Offer at Loan Balance (${formatCurrency(loanBalance)}):</strong> Paying the seller's ${formatCurrency(askPrice)} ask leaves only ${formatCurrency(equityAtAsk)} of buffer. Structure any Subject-To or Lease-Option around taking over the ${formatCurrency(loanBalance)} debt with zero or minimal cash to the seller.`
+            );
+          } else if (askPrice <= loanBalance) {
+            bullets.push(
+              `<strong>Ask Price Matches/Under Loan Balance:</strong> The seller is asking ${formatCurrency(askPrice)} against a ${formatCurrency(loanBalance)} loan, indicating motivation for debt relief rather than a big cash payout.`
+            );
+          } else {
+            bullets.push(
+              `<strong>Seller Equity Gap (${formatCurrency(equityAtAsk)} at Ask):</strong> Because the seller wants ${formatCurrency(equityAtAsk)} above the loan, explore a seller-carry second note at 0% interest or deferred until resale rather than paying cash upfront.`
+            );
+          }
+
+          // Bullet 2: Monthly cashflow spread logic
+          if (monthlySpread < 0) {
+            bullets.push(
+              `<strong>Underwater on Straight Rental (${formatSignedCurrency(monthlySpread)}/mo):</strong> At ${formatCurrency(marketRent)}/mo area rent against a ${formatCurrency(monthlyPayment)}/mo payment, a standard rental loses <strong>${formatCurrency(Math.abs(annualSpread))}/yr</strong> before repairs or vacancy. You must place a tenant-buyer at <strong>${formatCurrency(targetLow)}+ /mo</strong> or renegotiate terms.`
+            );
+          } else if (monthlySpread > 0) {
+            bullets.push(
+              `<strong>Built-In Rental Cushion (${formatSignedCurrency(monthlySpread)}/mo):</strong> Area rent (${formatCurrency(marketRent)}/mo) already exceeds the ${formatCurrency(monthlyPayment)}/mo debt service by <strong>${formatCurrency(annualSpread)}/yr</strong>, giving a safe fallback if a tenant-buyer delays exercising their option.`
+            );
+          } else {
+            bullets.push(
+              `<strong>Tight Break-Even Rent:</strong> Area rent equals the ${formatCurrency(monthlyPayment)}/mo payment—push for a tenant-buyer payment of at least ${formatCurrency(targetLow)}/mo to create a maintenance reserve.`
+            );
+          }
+
+          // Bullet 3: Option deposit & verification
+          bullets.push(
+            `<strong>Upfront Cash &amp; Verification Checklist:</strong> Require a strong non-refundable option deposit (typically 3%–5% of ARV, or ~${formatCurrency(Math.round(compsValue * 0.04))}) to offset thin equity, and verify whether ${formatCurrency(monthlyPayment)}/mo includes taxes &amp; insurance (PITI), HOA dues, or escrow shortages.`
+          );
+
+          ui.verdictList.innerHTML = bullets
+            .map(
+              (item) => `
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 h-2 w-2 rounded-full bg-blue-600 dark:bg-blue-400 shrink-0"></span>
+                <span class="leading-relaxed">${item}</span>
+              </li>`
+            )
+            .join('');
+
+          // Sync What-If Simulator
+          if (!userAdjustedTbSlider) {
+            const suggestedTb = monthlyPayment > 0 ? Math.min(6000, Math.max(1500, monthlyPayment + 300)) : 0;
+            inputs.tbMonthlyPayment.value = suggestedTb;
+          }
+          const tbPayment = parseInput(inputs.tbMonthlyPayment);
+          const optDeposit = parseInput(inputs.optionDeposit);
+          const simSpread = tbPayment - monthlyPayment;
+          const simYearOne = optDeposit + simSpread * 12;
+
+          ui.tbMonthlyDisplay.textContent = `${formatCurrency(tbPayment)} / mo`;
+          ui.tbSliderBreakevenHint.textContent = `Break-even: ${formatCurrency(monthlyPayment)}`;
+          ui.optionDepositDisplay.textContent = formatCurrency(optDeposit);
+
+          ui.simMonthlySpread.textContent = `${formatSignedCurrency(simSpread)} / mo`;
+          ui.simMonthlySpread.className = 'text-base font-extrabold mt-0.5 ' + (
+            simSpread >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'
+          );
+          ui.simYearOneCash.textContent = formatCurrency(simYearOne);
+
+          // Store plain-text summary for Copy button
+          latestSummaryText = [
+            `PRETTY HOUSE DEAL SNAPSHOT`,
+            `• Status: ${ui.equityStatusBadge.textContent} (${ltvPercent.toFixed(1)}% LTV)`,
+            `• Comps Value (ARV): ${formatCurrency(compsValue)}`,
+            `• Ask Price: ${formatCurrency(askPrice)}`,
+            `• Loan Balance: ${formatCurrency(loanBalance)}`,
+            `• Equity at Comps: ${formatCurrency(equityAtComps)} (${equityPercent.toFixed(1)}%)`,
+            `• Equity at Ask: ${formatCurrency(equityAtAsk)}`,
+            `• Monthly Payment: ${formatCurrency(monthlyPayment)}/mo | Area Rent: ${formatCurrency(marketRent)}/mo`,
+            `• Monthly Spread: ${formatSignedCurrency(monthlySpread)}/mo (${formatSignedCurrency(annualSpread)}/yr)`,
+            `• Target Tenant-Buyer Payment: ${formatCurrency(targetLow)} - ${formatCurrency(targetHigh)}/mo`,
+          ].join('\n');
+        } catch (err) {
+          console.error('Calculation error:', err);
+        }
+      }
+
+      // Event Listeners for real-time updates
+      ['askPrice', 'compsValue', 'loanBalance', 'monthlyPayment', 'marketRent'].forEach((key) => {
+        inputs[key].addEventListener('input', calculateAndRender);
+      });
+
+      inputs.tbMonthlyPayment.addEventListener('input', () => {
+        userAdjustedTbSlider = true;
+        calculateAndRender();
+      });
+
+      inputs.optionDeposit.addEventListener('input', calculateAndRender);
+
+      // Reset to Example button
+      ui.btnResetExample.addEventListener('click', () => {
+        inputs.askPrice.value = DEFAULT_DEAL.askPrice;
+        inputs.compsValue.value = DEFAULT_DEAL.compsValue;
+        inputs.loanBalance.value = DEFAULT_DEAL.loanBalance;
+        inputs.monthlyPayment.value = DEFAULT_DEAL.monthlyPayment;
+        inputs.marketRent.value = DEFAULT_DEAL.marketRent;
+        inputs.optionDeposit.value = DEFAULT_DEAL.optionDeposit;
+        userAdjustedTbSlider = false;
+        calculateAndRender();
+        showToast('Reset to example low-equity deal.');
+      });
+
+      // Clear Inputs button
+      ui.btnClearInputs.addEventListener('click', () => {
+        inputs.askPrice.value = '';
+        inputs.compsValue.value = '';
+        inputs.loanBalance.value = '';
+        inputs.monthlyPayment.value = '';
+        inputs.marketRent.value = '';
+        inputs.optionDeposit.value = 0;
+        userAdjustedTbSlider = false;
+        calculateAndRender();
+        showToast('All inputs cleared.');
+      });
+
+      // Copy Summary button (uses execCommand fallback for iframe compatibility)
+      ui.btnCopySummary.addEventListener('click', () => {
+        try {
+          const tempArea = document.createElement('textarea');
+          tempArea.value = latestSummaryText;
+          tempArea.style.position = 'fixed';
+          tempArea.style.opacity = '0';
+          document.body.appendChild(tempArea);
+          tempArea.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempArea);
+          showToast('Deal analysis copied to clipboard.');
+        } catch (err) {
+          showToast('Unable to copy summary.');
+        }
+      });
+
+      // Toggle What-If panel
+      ui.btnToggleWhatIf.addEventListener('click', () => {
+        const isHidden = ui.whatIfPanel.classList.toggle('hidden');
+        ui.btnToggleWhatIf.textContent = isHidden ? 'Show' : 'Hide';
+        ui.btnToggleWhatIf.setAttribute('aria-expanded', String(!isHidden));
+      });
+
+      // Initial render on load
+      calculateAndRender();
+    })();
+  </script>
+</body>
+</html>

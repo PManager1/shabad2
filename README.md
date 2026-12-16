@@ -71,6 +71,9 @@ bc of ninda - MOM
 
 Thir kar explanation by Thakur ji. 
 https://www.youtube.com/watch?v=n_IpNZpWLXM
+help sangat to do jap.
+
+
 
 
 
