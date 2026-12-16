@@ -69,6 +69,9 @@ mom why are some ppl still unhappy even afte bani & amrit ?
 bc of ninda - MOM 
 
 
+Thir kar explanation by Thakur ji. 
+https://www.youtube.com/watch?v=n_IpNZpWLXM
+
 
 
 ffmpeg -i 187mp4.mp4 -c copy -f segment -segment_time 60 -reset_timestamps 1 187mp4_%03d.mp4
