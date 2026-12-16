@@ -2,6 +2,9 @@ import { defineConfig } from 'vite';
 import { resolve } from 'path';
 
 export default defineConfig({
+  server: {
+    port: 6000,
+  },
   build: {
     rollupOptions: {
       input: {
