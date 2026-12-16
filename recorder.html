@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Web Audio Recorder</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 480px; margin: 2rem auto; padding: 0 1rem; }
+    button { padding: 0.6rem 1rem; margin-right: 0.5rem; cursor: pointer; }
+    audio { width: 100%; margin-top: 1rem; }
+    #status { margin-top: 0.75rem; color: #444; }
+  </style>
+</head>
+<body>
+  <h2>Web Audio Recorder</h2>
+  <div>
+    <button id="recBtn">Start Recording</button>
+    <button id="stopBtn" disabled>Stop</button>
+    <a id="downloadLink" style="display:none; margin-left:0.5rem;">Download Audio</a>
+  </div>
+
+  <div id="status">Ready</div>
+  <audio id="player" controls style="display:none;"></audio>
+
+  <script>
+    const recBtn = document.getElementById('recBtn');
+    const stopBtn = document.getElementById('stopBtn');
+    const status = document.getElementById('status');
+    const player = document.getElementById('player');
+    const downloadLink = document.getElementById('downloadLink');
+
+    let recorder;
+    let chunks = [];
+    let activeStream;
+
+    recBtn.onclick = async () => {
+      try {
+        // Request microphone audio ONLY (no video)
+        activeStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+        chunks = [];
+        player.style.display = 'none';
+        downloadLink.style.display = 'none';
+
+        // Safari often prefers audio/mp4 (M4A); Chrome/Firefox typically use audio/webm or audio/ogg
+        const preferredTypes = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus'];
+        const mimeType = preferredTypes.find((t) => MediaRecorder.isTypeSupported(t)) || '';
+
+        recorder = mimeType ? new MediaRecorder(activeStream, { mimeType }) : new MediaRecorder(activeStream);
+
+        recorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) chunks.push(e.data);
+        };
+
+        recorder.onstop = () => {
+          const type = recorder.mimeType || 'audio/webm';
+          const ext = type.includes('mp4') ? 'm4a' : type.includes('ogg') ? 'ogg' : 'webm';
+          const blob = new Blob(chunks, { type });
+          const url = URL.createObjectURL(blob);
+
+          player.src = url;
+          player.style.display = 'block';
+
+          downloadLink.href = url;
+          downloadLink.download = `recording.${ext}`;
+          downloadLink.textContent = `Download recording.${ext}`;
+          downloadLink.style.display = 'inline';
+
+          status.textContent = `Saved (${ext.toUpperCase()})`;
+          activeStream.getTracks().forEach((t) => t.stop());
+        };
+
+        recorder.start();
+        status.textContent = 'Recording...';
+        recBtn.disabled = true;
+        stopBtn.disabled = false;
+      } catch (err) {
+        status.textContent = 'Microphone error: ' + err.message;
+      }
+    };
+
+    stopBtn.onclick = () => {
+      if (recorder && recorder.state !== 'inactive') recorder.stop();
+      recBtn.disabled = false;
+      stopBtn.disabled = true;
+    };
+  </script>
+</body>
+</html>

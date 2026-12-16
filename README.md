@@ -71,6 +71,9 @@ bc of ninda - MOM
 
 
 
+ffmpeg -i 187mp4.mp4 -c copy -f segment -segment_time 60 -reset_timestamps 1 187mp4_%03d.mp4
+
+
 
 
 
