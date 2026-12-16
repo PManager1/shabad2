@@ -3,7 +3,7 @@ import { resolve } from 'path';
 
 export default defineConfig({
   server: {
-    port: 6000,
+    port: 7000,
   },
   build: {
     rollupOptions: {
