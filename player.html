@@ -111,10 +111,166 @@
       color: #4a4a5a;
     }
 
-    #timeline {
+    /* The box that holds the timeline and (when A-B is on) the two markers.
+       It gets taller when A-B is on, to make room for the A and B flags. */
+    #scrubWrap {
+      position: relative;
       flex: 1;
-      accent-color: #1a2a6c;
+      height: 28px;
+    }
+
+    #scrubWrap.ab {
+      height: 44px;
+    }
+
+    /* The timeline. I draw the bar and the round dot myself (instead of the
+       browser's own look), so the dot is always 16px wide in every browser.
+       That lets the A and B markers line up exactly with it. */
+    #timeline {
+      -webkit-appearance: none;
+      appearance: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 28px;
+      margin: 0;
+      background: transparent;
       cursor: pointer;
+      --f: 0;                      /* how much is played, 0 to 1 (the script sets it) */
+    }
+
+    #timeline::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 3px;
+      background: linear-gradient(to right,
+        #1a2a6c calc(8px + (100% - 16px) * var(--f)),
+        #d9dcef calc(8px + (100% - 16px) * var(--f)));
+    }
+
+    #timeline::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      margin-top: -5px;            /* centers the dot on the 6px bar */
+      border: none;
+      border-radius: 50%;
+      background: #1a2a6c;
+    }
+
+    #timeline::-moz-range-track {
+      height: 6px;
+      border-radius: 3px;
+      background: #d9dcef;
+    }
+
+    #timeline::-moz-range-progress {
+      height: 6px;
+      border-radius: 3px;
+      background: #1a2a6c;
+    }
+
+    #timeline::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border: none;
+      border-radius: 50%;
+      background: #1a2a6c;
+    }
+
+    /* ---------- A-B loop markers ---------- */
+    /* This layer sits on top of the timeline. It is 8px smaller on each side,
+       because the dot's center travels from 8px to (width - 8px). */
+    #abLayer {
+      display: none;
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      top: 0;
+      bottom: 0;
+      pointer-events: none;        /* clicks go through to the timeline... */
+    }
+
+    #scrubWrap.ab #abLayer {
+      display: block;
+    }
+
+    /* A thin bracket above the bar, between A and B. It sits above the bar
+       (not on it), so you can still see how much has played. */
+    #abBand {
+      position: absolute;
+      top: 20px;
+      height: 4px;
+      border-radius: 2px;
+      background: #f0a01e;
+      z-index: 2;
+    }
+
+    /* ...except on the two markers, which can be grabbed */
+    .abMarker {
+      position: absolute;
+      top: 0;
+      width: 28px;                 /* wide, so a finger can grab it */
+      height: 44px;
+      margin-left: -14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;        /* the grab area is the ::after box below */
+      touch-action: none;          /* a touch drag moves the marker, it does not scroll the page */
+      cursor: ew-resize;
+      user-select: none;
+      -webkit-user-select: none;
+      z-index: 3;
+      outline: none;
+    }
+
+    /* The invisible grab area of a marker */
+    .abMarker::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      pointer-events: auto;
+    }
+
+    #markerA { --mc: #1f8f55; }
+    #markerB { --mc: #d9531e; }
+
+    /* When A and B are very close, they would cover each other and you could not
+       grab the one underneath. So A can only be grabbed on its left half and B on
+       its right half, and the two flags move apart a little. */
+    #abLayer.tight #markerA::after { clip-path: inset(0 50% 0 0); }
+    #abLayer.tight #markerB::after { clip-path: inset(0 0 0 50%); }
+    #abLayer.tight #markerA .abFlag { transform: translateX(-9px); }
+    #abLayer.tight #markerB .abFlag { transform: translateX(9px); }
+
+    .abFlag {
+      height: 16px;
+      min-width: 16px;
+      padding: 0 5px;
+      border-radius: 8px;
+      background: var(--mc);
+      color: #ffffff;
+      font: 600 11px/16px system-ui, -apple-system, "Segoe UI", sans-serif;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .abLine {
+      flex: 1;
+      width: 3px;
+      margin-top: 1px;
+      border-radius: 2px;
+      background: var(--mc);
+    }
+
+    .abMarker:focus-visible .abFlag,
+    .abMarker.drag .abFlag {
+      box-shadow: 0 0 0 3px rgba(26, 42, 108, 0.25);
     }
 
     /* Row 3: page button on the left, -15s / play / +15s in the middle, text size on the right */
@@ -306,6 +462,7 @@
     <div id="row1">
       <a id="backLink" href="index.html">← Back</a>
       <div id="percent">0%</div>
+      <button id="abBtn" class="smallBtn" title="Loop a section: turn the A-B markers on or off">A–B</button>
       <div id="speedGroup">
         <button id="slower" class="smallBtn" title="Slower">−</button>
         <button id="speedLabel" class="smallBtn" title="Tap to go back to normal speed">1x</button>
@@ -315,7 +472,20 @@
 
     <div id="row2">
       <span id="curTime">0:00</span>
-      <input id="timeline" type="range" min="0" max="100" step="0.1" value="0" />
+      <div id="scrubWrap">
+        <input id="timeline" type="range" min="0" max="100" step="0.1" value="0" />
+
+        <!-- A-B loop markers (only shown when the A–B button is on) -->
+        <div id="abLayer">
+          <div id="abBand"></div>
+          <div id="markerA" class="abMarker" data-which="A" tabindex="0" role="slider" aria-label="Loop start (A)">
+            <span class="abFlag">A</span><span class="abLine"></span>
+          </div>
+          <div id="markerB" class="abMarker" data-which="B" tabindex="0" role="slider" aria-label="Loop end (B)">
+            <span class="abFlag">B</span><span class="abLine"></span>
+          </div>
+        </div>
+      </div>
       <span id="totalTime">0:00</span>
     </div>
 
@@ -551,6 +721,7 @@
     // When the audio is ready, we know how long it is
     audio.addEventListener("loadedmetadata", function () {
       timeline.max = audio.duration;
+      abMetadataReady();                             // A-B loop: now we know the length, set the default markers
       totalTime.textContent = formatTime(audio.duration);
       applySpeed();                                  // keep the chosen speed
     });
@@ -562,6 +733,8 @@
       if (!dragging) {
         timeline.value = audio.currentTime;
       }
+      paintFill();                                   // colors the played part of the bar
+      abCheck();                                     // A-B loop: jump back to A if we passed B
     });
 
     // When you click or drag on the bar, jump to that time
@@ -569,6 +742,7 @@
     timeline.addEventListener("pointerup",   function () { dragging = false; });
     timeline.addEventListener("input", function () {
       audio.currentTime = Number(timeline.value);
+      paintFill();
       curTime.textContent = formatTime(audio.currentTime);
     });
 
@@ -768,7 +942,201 @@
       document.fonts.ready.then(render);
     }
 
-        // ===== 10. Repeat button =====
+    // ===== 9b. Colored "played" part of the timeline =====
+    function paintFill() {
+      const max = Number(timeline.max) || 1;
+      const f = Math.max(0, Math.min(1, Number(timeline.value) / max));
+      timeline.style.setProperty("--f", f);
+    }
+
+    // ===== 9c. A-B loop =====
+    // Settings: change these two numbers if you want different defaults
+    const AB_DEFAULT_END = 60;   // marker B starts here (in seconds), or at the end if the song is shorter
+    const AB_MIN_GAP     = 1;    // A and B can never be closer than this (in seconds)
+
+    const abBtn     = document.getElementById("abBtn");
+    const scrubWrap = document.getElementById("scrubWrap");
+    const abLayer   = document.getElementById("abLayer");
+    const abBand    = document.getElementById("abBand");
+    const markerA   = document.getElementById("markerA");
+    const markerB   = document.getElementById("markerB");
+
+    let abOn   = false;   // is the A-B loop switched on?
+    let abA    = 0;       // start marker, in seconds
+    let abB    = null;    // end marker, in seconds (set when we know the song length)
+    let abDrag = null;    // "A" or "B" while that marker is being dragged
+    let abRaf  = 0;       // id of the frame-by-frame check (0 = not running)
+
+    function abReady() {
+      return isFinite(audio.duration) && audio.duration > 0;
+    }
+
+    // Smallest allowed distance between A and B
+    function abGap() {
+      return Math.min(AB_MIN_GAP, audio.duration / 2);
+    }
+
+    // Set the default markers: A at 0:00, B at 1:00 (or the end of the song)
+    function abEnsureDefaults() {
+      if (!abReady()) return;
+      if (abB === null) abB = Math.min(AB_DEFAULT_END, audio.duration);
+      abB = Math.min(abB, audio.duration);
+      abA = Math.max(0, Math.min(abA, abB - abGap()));
+    }
+
+    function abMetadataReady() {
+      abEnsureDefaults();
+      abPaint();
+      paintFill();
+    }
+
+    // Move the markers, the colored stretch and the flags to match abA and abB
+    function abPaint() {
+      if (!abOn) return;
+      if (!abReady() || abB === null) {
+        abLayer.style.visibility = "hidden";         // length not known yet
+        return;
+      }
+      abLayer.style.visibility = "visible";
+
+      const d = audio.duration;
+      markerA.style.left = (abA / d * 100) + "%";
+      markerB.style.left = (abB / d * 100) + "%";
+      abBand.style.left  = (abA / d * 100) + "%";
+      abBand.style.width = ((abB - abA) / d * 100) + "%";
+
+      // Are the two markers close enough to cover each other? (less than 28px apart)
+      abLayer.classList.toggle("tight", (abB - abA) / d * abLayer.clientWidth < 28);
+
+      // Flag text: just the letter, but the letter and the time while dragging
+      markerA.firstElementChild.textContent = abDrag === "A" ? "A " + formatTime(abA) : "A";
+      markerB.firstElementChild.textContent = abDrag === "B" ? "B " + formatTime(abB) : "B";
+
+      markerA.title = "Loop start (A): " + formatTime(abA);
+      markerB.title = "Loop end (B): "   + formatTime(abB);
+      markerA.setAttribute("aria-valuemin", 0);
+      markerA.setAttribute("aria-valuemax", d);
+      markerA.setAttribute("aria-valuenow", abA);
+      markerB.setAttribute("aria-valuemin", 0);
+      markerB.setAttribute("aria-valuemax", d);
+      markerB.setAttribute("aria-valuenow", abB);
+    }
+
+    // Move one marker. A can never go past B, and B can never go before A.
+    function abSet(which, t) {
+      if (!abReady()) return;
+      const gap = abGap();
+      if (which === "A") {
+        abA = Math.max(0, Math.min(t, abB - gap));            // A: 0 up to (B - gap)
+      } else {
+        abB = Math.min(audio.duration, Math.max(t, abA + gap)); // B: (A + gap) up to the end
+      }
+      abPaint();
+    }
+
+    // Jump back to marker A
+    function abJumpToA() {
+      audio.currentTime = abA;
+      curTime.textContent = formatTime(abA);          // update the screen right away
+      if (!dragging) timeline.value = abA;
+      paintFill();
+    }
+
+    // If we reached (or passed) B while playing, go back to A.
+    // We check with ">=" so a small overshoot (for example at a fast speed) is still caught.
+    function abCheck() {
+      if (!abOn || abB === null || audio.paused || dragging) return;
+      if (audio.currentTime >= abB) abJumpToA();
+    }
+
+    // The browser only sends "timeupdate" about 4 times a second. That is too slow
+    // for a clean loop, so while playing we also check on every screen frame.
+    function abTick() {
+      abRaf = 0;
+      if (!abOn || audio.paused) return;
+      abCheck();
+      abRaf = requestAnimationFrame(abTick);
+    }
+
+    function abKick() {
+      if (abOn && !abRaf && !audio.paused) abRaf = requestAnimationFrame(abTick);
+    }
+
+    audio.addEventListener("play", abKick);
+
+    // If B is the very end of the song, the song really ends. Start again at A.
+    audio.addEventListener("ended", function () {
+      if (!abOn) return;
+      abJumpToA();
+      const p = audio.play();
+      if (p && p.catch) p.catch(function () {});
+    });
+
+    // The A–B button: turn the feature on or off
+    function abApply() {
+      abBtn.classList.toggle("on", abOn);
+      scrubWrap.classList.toggle("ab", abOn);
+      abEnsureDefaults();
+      abPaint();
+      applyRepeat();               // A-B or the Repeat button, never both
+      abKick();
+      render();                    // the top bar changed height, so build the pages again
+    }
+
+    abBtn.addEventListener("click", function () {
+      abOn = !abOn;
+      abApply();
+    });
+
+    window.addEventListener("resize", abPaint);   // the markers may now be closer or further apart in pixels
+
+    // Dragging a marker (works with a mouse and with a finger)
+    function abTimeFromX(clientX) {
+      const r = abLayer.getBoundingClientRect();
+      const f = Math.max(0, Math.min(1, (clientX - r.left) / r.width));
+      return f * audio.duration;
+    }
+
+    [markerA, markerB].forEach(function (m) {
+      const which = m.dataset.which;
+
+      m.addEventListener("pointerdown", function (e) {
+        if (!abReady()) return;
+        e.preventDefault();
+        e.stopPropagation();
+        m.setPointerCapture(e.pointerId);            // keep getting moves even if the pointer leaves the marker
+        abDrag = which;
+        m.classList.add("drag");
+        abPaint();
+      });
+
+      m.addEventListener("pointermove", function (e) {
+        if (abDrag !== which) return;
+        abSet(which, abTimeFromX(e.clientX));
+      });
+
+      function endDrag() {
+        if (abDrag !== which) return;
+        abDrag = null;
+        m.classList.remove("drag");
+        abPaint();
+        // If the playhead is now outside the section, move it to A
+        if (audio.currentTime < abA || audio.currentTime >= abB) abJumpToA();
+      }
+      m.addEventListener("pointerup", endDrag);
+      m.addEventListener("pointercancel", endDrag);
+
+      // Keyboard: left and right arrows move the marker 1 second (5 with Shift)
+      m.addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+        e.preventDefault();
+        const step = (e.shiftKey ? 5 : 1) * (e.key === "ArrowLeft" ? -1 : 1);
+        abSet(which, (which === "A" ? abA : abB) + step);
+        if (audio.currentTime < abA || audio.currentTime >= abB) abJumpToA();
+      });
+    });
+
+    // ===== 10. Repeat button =====
     const repeatBtn = document.getElementById("repeatBtn");
     let repeatOn = false;
 
@@ -778,7 +1146,7 @@
     } catch (e) {}
 
     function applyRepeat() {
-      audio.loop = repeatOn;                         // true = the song starts again by itself
+      audio.loop = repeatOn && !abOn;                // true = the song starts again by itself (but while A-B is on, A-B does the looping)
       repeatBtn.classList.toggle("on", repeatOn);    // blue when on
       try { localStorage.setItem("baniRepeat", repeatOn ? "yes" : "no"); } catch (e) {}
     }
