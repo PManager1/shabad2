@@ -70,10 +70,24 @@ bc of ninda - MOM
 
 
 Thir kar explanation by Thakur ji. 
-https://www.youtube.com/watch?v=n_IpNZpWLXM
+https://youtu.be/n_IpNZpWLXM?t=5
 help sangat to do jap.
 
+chopayi explanation with thakur ji 
+https://www.youtube.com/watch?v=JO7hLE5XzdI&t=4s
 
+
+https://youtu.be/c609JDqseVY?is=qfqZgrqOpwfHztAi
+donte tell about your kamayi to others. 
+dont tell others that your work will be done, your kamayi will be gone. 
+
+
+Jaap sahab
+https://youtu.be/q-PiABKEnOY?is=2ugEDI7J_FxODcsy
+lazy , susti , will be gone , you will start working with JAAP sahib 
+continue
+200 - Akal ustat is great. 
+500 - we are surrounded by dushman around us. 
 
 
 
@@ -82,7 +96,7 @@ ffmpeg -i 187mp4.mp4 -c copy -f segment -segment_time 60 -reset_timestamps 1 187
 
 
 
-
+japBani
 
 BaniPath.com
 
