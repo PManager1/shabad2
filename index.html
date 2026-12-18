@@ -39,9 +39,13 @@
       margin: 0 0 32px 0;
     }
 
-    /* Each song is one link that looks like a card */
+    /* Each song is one link that looks like a card.
+       The name is on the left and the count badge is on the right. */
     .card {
-      display: block;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
       padding: 18px 20px;
       margin-bottom: 14px;
       border-radius: 14px;
@@ -49,6 +53,48 @@
       text-decoration: none;
       color: inherit;
       transition: background 0.15s;
+    }
+
+    .cardText {
+      min-width: 0;
+    }
+
+    /* The count badge: how many times you did this song */
+    .count {
+      flex-shrink: 0;
+      min-width: 40px;
+      height: 40px;
+      padding: 0 10px;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 20px;
+      background: #ffffff;
+      color: #1a2a6c;
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    /* The Reset all button, under the list */
+    #tools {
+      margin-top: 6px;
+      text-align: right;
+    }
+
+    #resetAll {
+      height: 36px;
+      padding: 0 16px;
+      border: none;
+      border-radius: 18px;
+      background: #eef0fb;
+      color: #1a2a6c;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    #resetAll:hover {
+      background: #d3d8f8;
     }
 
     .card:hover {
@@ -73,6 +119,10 @@
     <p>To get the FULL benefits, rassa & change your life is - You need to slow the speed of the audio (to 0.8)  
       so you can recite along with it to get the full benefits on your self. <a href="/detail">detail</a></p> 
     <div id="list">Loading...</div>
+
+    <div id="tools">
+      <button id="resetAll" title="Set the count of every song back to 0">Reset all counts</button>
+    </div>
 
     <br/><br/>
     <h4>Note on how to get maximum benefits: </h4>
@@ -109,24 +159,69 @@ Putting in this active effort (with total Awareness) is what brings results. By 
           // The link carries the song id, like: player.html?song=aarti
           link.href = "player.html?song=" + encodeURIComponent(song.id);
 
+          // The name and the small line under it go in one box on the left
+          const text = document.createElement("div");
+          text.className = "cardText";
+
           const name = document.createElement("div");
           name.className = "name";
           name.textContent = song.title;
-          link.appendChild(name);
+          text.appendChild(name);
 
           if (song.subtitle) {
             const sub = document.createElement("div");
             sub.className = "sub";
             sub.textContent = song.subtitle;
-            link.appendChild(sub);
+            text.appendChild(sub);
           }
+          link.appendChild(text);
+
+          // The count badge on the right (the number is filled in by showCounts)
+          const badge = document.createElement("span");
+          badge.className = "count";
+          badge.dataset.id = song.id;
+          badge.title = "Your count for this song";
+          badge.textContent = "0";
+          link.appendChild(badge);
 
           list.appendChild(link);
         });
+
+        showCounts();
       })
       .catch(function () {
         list.textContent = "Could not load songs.json. Make sure you opened this page through a local server.";
       });
+
+    // ===== Counts (saved in this browser; the player page changes them) =====
+    // "baniCounts" holds something like {"aarti": 3, "japji": 12}
+    const COUNT_KEY = "baniCounts";
+
+    function loadCounts() {
+      try { return JSON.parse(localStorage.getItem(COUNT_KEY)) || {}; } catch (e) { return {}; }
+    }
+
+    // Put the saved numbers on the badges
+    function showCounts() {
+      const counts = loadCounts();
+      document.querySelectorAll(".count").forEach(function (badge) {
+        badge.textContent = Number(counts[badge.dataset.id]) || 0;
+      });
+    }
+
+    // Read the numbers again when you come back to this page
+    window.addEventListener("pageshow", showCounts);          // back button
+    window.addEventListener("storage", showCounts);           // changed in another tab
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) showCounts();
+    });
+
+    // Reset all: asks first, then sets every song back to 0
+    document.getElementById("resetAll").addEventListener("click", function () {
+      if (!confirm("Are you sure? This sets the count of EVERY song back to 0.")) return;
+      try { localStorage.removeItem(COUNT_KEY); } catch (e) {}
+      showCounts();
+    });
   </script>
 </body>
 </html>

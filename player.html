@@ -277,11 +277,18 @@
     #row3 {
       display: grid;
       grid-template-columns: 1fr auto 1fr;   /* left space | middle | right space */
+      /* Two rows: the text size buttons on top of the counter, on the right.
+         The left buttons and the play buttons sit in the middle of both rows. */
+      grid-template-areas:
+        "left mid font"
+        "left mid count";
       align-items: center;
+      row-gap: 4px;
       padding-bottom: 8px;
     }
 
-       #leftGroup {
+    #leftGroup {
+      grid-area: left;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -295,15 +302,42 @@
     }
 
     #transport {
+      grid-area: mid;
       display: flex;
       align-items: center;
       gap: 14px;
     }
 
     #fontGroup {
+      grid-area: font;
       display: flex;
       gap: 4px;
       justify-self: end;
+    }
+
+    /* The counter:  [ − ]  12  [ + ]  [ Reset ]  (under the text size buttons) */
+    #counterGroup {
+      grid-area: count;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      justify-self: end;
+    }
+
+    .cntBtn {
+      height: 32px;
+      min-width: 32px;
+      padding: 0 10px;
+      border-radius: 16px;
+      font-size: 14px;
+    }
+
+    #countNum {
+      min-width: 36px;
+      text-align: center;
+      font-size: 17px;
+      font-weight: 500;
+      color: #1a2a6c;
     }
 
     #playBtn {
@@ -335,7 +369,7 @@
     #lyrics {
       max-width: 800px;
       margin: 0 auto;
-      padding: 200px 24px 120px 24px;
+      padding: calc(var(--bar-h, 200px) + 40px) 24px 120px 24px;   /* --bar-h is the height of the top bar (the script sets it) */
     }
 
     /* The row: takes the full width, so hovering anywhere on it works */
@@ -451,7 +485,18 @@
     }
 
     @media (max-width: 600px) {
-      #lyrics { padding: 200px 20px 120px 20px; }
+      #lyrics { padding: calc(var(--bar-h, 200px) + 40px) 20px 120px 20px; }
+
+      /* On a phone there is no room beside the play buttons, so the counter gets its own row */
+      #row3 {
+        grid-template-areas:
+          "left mid font"
+          "count count count";
+      }
+
+      #counterGroup {
+        justify-self: center;
+      }
     }
   </style>
 </head>
@@ -504,6 +549,12 @@
       <div id="fontGroup">
         <button id="smaller" class="smallBtn" title="Smaller text">A−</button>
         <button id="bigger"  class="smallBtn" title="Bigger text">A+</button>
+      </div>
+      <div id="counterGroup">
+        <button id="countMinus" class="smallBtn cntBtn" title="Count down by 1" aria-label="Count down by 1" disabled>−</button>
+        <span id="countNum" title="Your count for this song" aria-live="polite">0</span>
+        <button id="countPlus"  class="smallBtn cntBtn" title="Count up by 1" aria-label="Count up by 1" disabled>+</button>
+        <button id="countReset" class="smallBtn cntBtn" title="Set this song's count back to 0" disabled>Reset</button>
       </div>
     </div>
 
@@ -558,6 +609,7 @@
           return;
         }
         document.title = song.title;   // song name on the browser tab
+        startCounter(song.id);         // the counter works for this song
         audio.src = song.audio;        // load the mp3 file
         loadLyrics(song.lyrics, song.meanings === true);   // load the lyrics file
       })
@@ -865,6 +917,9 @@
     function render() {
       const usePages = twoCol && isWide();
 
+      // Tell the page how tall the top bar is, so the lyrics start just below it
+      document.documentElement.style.setProperty("--bar-h", topBar.offsetHeight + "px");
+
       if (items.length === 0) {          // lyrics not loaded yet
         updateScrollPercent();
         return;
@@ -1157,6 +1212,69 @@
     });
 
     applyRepeat();
+
+    // ===== 11. Counter (one count for each song, saved in this browser) =====
+    // The home page reads the same saved counts: "baniCounts" holds something like {"aarti": 3, "japji": 12}
+    const COUNT_KEY  = "baniCounts";
+    const countNum   = document.getElementById("countNum");
+    const countMinus = document.getElementById("countMinus");
+    const countPlus  = document.getElementById("countPlus");
+    const countReset = document.getElementById("countReset");
+
+    let counterId = null;      // which song this counter is for (set when the song is found)
+    let count     = 0;
+
+    function loadCounts() {
+      try { return JSON.parse(localStorage.getItem(COUNT_KEY)) || {}; } catch (e) { return {}; }
+    }
+
+    function saveCounts(counts) {
+      try { localStorage.setItem(COUNT_KEY, JSON.stringify(counts)); } catch (e) {}
+    }
+
+    function showCount() {
+      countNum.textContent = count;
+      countMinus.disabled = !counterId || count <= 0;   // the count never goes below 0
+      countReset.disabled = !counterId || count <= 0;
+      countPlus.disabled  = !counterId;
+    }
+
+    // Change the count and save it right away
+    function setCount(n) {
+      if (!counterId) return;
+      count = Math.max(0, Math.round(n));
+      const counts = loadCounts();
+      counts[counterId] = count;
+      saveCounts(counts);
+      showCount();
+    }
+
+    // Read the saved count again (for example after coming back to this page)
+    function refreshCount() {
+      if (!counterId) return;
+      count = Number(loadCounts()[counterId]) || 0;
+      showCount();
+    }
+
+    // Called when the song has been found in songs.json
+    function startCounter(id) {
+      counterId = id;
+      refreshCount();
+    }
+
+    countMinus.addEventListener("click", function () { setCount(count - 1); });
+    countPlus.addEventListener("click",  function () { setCount(count + 1); });
+
+    countReset.addEventListener("click", function () {
+      if (confirm("Are you sure you want to set this song's count back to 0?")) {
+        setCount(0);
+      }
+    });
+
+    window.addEventListener("pageshow", refreshCount);   // back/forward in the browser
+    window.addEventListener("storage", function (e) {    // the same song open in another tab
+      if (e.key === COUNT_KEY) refreshCount();
+    });
 
     applyLayout();
     applyFontSize();   // set the starting text size when the page opens
