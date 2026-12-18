@@ -108,6 +108,9 @@ https://www.youtube.com/watch?v=HHRzt4kE8Mk
 1045 - vidhi - do regular keshi shower.   you shouldnt cut hair. niyam rehat. 
 1018 - shaktiyaa comes to you like in films. 
 put, jal, mishri, jot toof .  he has a seperate video of it. 
+1255 - shaktiya - 
+when the thought of somethign comes to your mind, that thing will come to you somehow. 
+
 
 
 
