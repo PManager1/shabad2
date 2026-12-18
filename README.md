@@ -139,8 +139,14 @@ he says it happens.
 
 
 
+https://www.youtube.com/watch?v=rW0Ruft2vlQ
+stay silence
+start 
 
-
+https://www.youtube.com/watch?v=Kp4dFDNSSRA
+800 - big guys clean their utencils at night. 
+1225 -just pick one path thats only , dont do multiple paths. Duvidha vich nahi pena. 
+1312 -continue 
 
 
 
