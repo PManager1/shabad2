@@ -154,6 +154,15 @@ https://www.youtube.com/watch?v=Kp4dFDNSSRA
 ffmpeg -i 187mp4.mp4 -c copy -f segment -segment_time 60 -reset_timestamps 1 187mp4_%03d.mp4
 
 
+Telepathy 
+https://youtu.be/1lVfwttQKVM?t=43
+035 - you can put your thoughts in person's mind. 
+210 - continue
+
+
+
+
+
 
 
 japBani
