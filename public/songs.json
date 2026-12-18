@@ -103,10 +103,15 @@
     "subtitle": "-",
     "lyrics": "files/aarti.md",
     "audio": "files/aarti.mp3"
-  }, 
-
-
-  
+  },
+  {
+    "id": "sulhi",
+    "title": "sulhi",
+    "subtitle": "sulhi",
+    "lyrics": "files/sulhi.md",
+    "audio": "files/sulhi.mp3"
+  }
+,
   {
     "id": "sukhmani",
     "title": "Sukhmani",

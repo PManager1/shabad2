@@ -88,6 +88,36 @@ lazy , susti , will be gone , you will start working with JAAP sahib
 continue
 200 - Akal ustat is great. 
 500 - we are surrounded by dushman around us. 
+conti
+
+
+
+Kehri Sewa Karan Naal Shaheed Singh Saade Ang Sang Rehnde | Giani Thakur Singh Ji
+https://www.youtube.com/watch?v=BwwqwT_CM-s
+1:10 - jalta de utte pani taronkna.
+5:08 - shabad makes a protection chakar around you 
+conti
+
+Brahm kvach 
+ਬ੍ਰਹਮ ਕਵਚ ਦੀ ਸ਼ਕਤੀ ਅਤੇ ਰਹੱਸ | Bhai Hukam Singh
+https://www.youtube.com/watch?v=HHRzt4kE8Mk
+230 - it kills your Kayarta. 
+240 - shaktiya comes to you. 
+
+
+ਇਸ ਸ਼ਬਦ ਦਾ ਜਾਪ ਕਰੋ | ਕੀਤਾ ਕਰਾਇਆ ਵਾਪਿਸ ਮੁੜ ਜਾਵੇਗਾ | Black Magic ਤੋਂ ਬਚਾਅ | Bhai Hukam Singh
+https://youtu.be/Z0vyL7LHr8I
+Black magic 
+he says it happens. 
+130 - jroor do nitnem. 
+220 - jot lagao. of shaheed, 
+400- after nitnem -  use water - give shittta in the house and then drink it. 
+
+
+
+
+
+
 
 
 
