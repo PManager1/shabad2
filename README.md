@@ -103,12 +103,20 @@ Brahm kvach
 https://www.youtube.com/watch?v=HHRzt4kE8Mk
 230 - it kills your Kayarta. 
 240 - shaktiya comes to you. 
+630 - do 32 paths of BK after the nitnem.  Shaheed ji comes to you. Do sava lakh jaap. 
+
+
+
 
 Brahm kvach 
 https://youtu.be/_Gs6QUDiqdY?t=223
 340 -  guru bobind's fauj fighting muslims who read the kalams. 
 no kalam , no poot pret will affect you!!. 
+440 continue. 
 
+Brahm kvach
+https://youtu.be/rSo3Cgj8zHk?t=79
+Read Brahm kvach 32 times. 
 
 
 ਇਸ ਸ਼ਬਦ ਦਾ ਜਾਪ ਕਰੋ | ਕੀਤਾ ਕਰਾਇਆ ਵਾਪਿਸ ਮੁੜ ਜਾਵੇਗਾ | Black Magic ਤੋਂ ਬਚਾਅ | Bhai Hukam Singh
