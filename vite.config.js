@@ -12,6 +12,7 @@ export default defineConfig({
         player: resolve(__dirname, 'player.html'),
         playerI: resolve(__dirname, 'playeri.html'),
         detail: resolve(__dirname, 'detail.html'),
+        deal: resolve(__dirname, 'deal.html'),
       },
     },
   },
