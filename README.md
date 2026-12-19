@@ -161,6 +161,11 @@ https://youtu.be/1lVfwttQKVM?t=43
 
 
 
+sohila sahib
+https://youtu.be/aqHgEAozJJg?t=46
+1:00 - negativity / dabav at night is gone. 
+
+
 
 
 
