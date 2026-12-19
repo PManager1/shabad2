@@ -37,8 +37,9 @@
     "id": "anand",
     "title": "Anand Sahib",
     "subtitle": "11 pages ",
-    "lyrics": "files/anand.md",
-    "audio": "files/anand2.mp3"
+    "lyrics": "files/anandm.md",
+    "audio": "files/anand2.mp3",
+    "meanings": true
   }, 
   
   
