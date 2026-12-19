@@ -167,6 +167,15 @@ https://youtu.be/aqHgEAozJJg?t=46
 
 
 
+Brahmand Di Saari Shakti Tuhade Aase Paase Khadi Hoju Je is Vidhi Naal Path Karo |Giani Thakur Singh
+https://youtu.be/xpGMFLw6SK8
+
+
+https://youtu.be/qxSqus_OuGc?t=260
+pani glass was spilled 
+630 - if somebody is around u if u feel thats good 
+930 - whatever he thinks of. that will happen.  /.  Jay you too. 
+
 
 
 
