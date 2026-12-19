@@ -21,7 +21,8 @@
     "title": "Tav Prasad savaiye",
     "subtitle": "3 page",
     "lyrics": "files/savaiye.md",
-    "audio": "files/savaiye2.mp3"
+    "audio": "files/savaiye2.mp3",
+      "meanings": true
   }, 
   
   {
