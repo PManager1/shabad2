@@ -69,9 +69,15 @@ mom why are some ppl still unhappy even afte bani & amrit ?
 bc of ninda - MOM 
 
 
-Thir kar explanation by Thakur ji. 
+Thir kar - explanation by Thakur ji. 
+https://youtu.be/jkrEVRBdw3A
+
+
 https://youtu.be/n_IpNZpWLXM?t=5
 help sangat to do jap.
+100 - the more you 
+120 - sukhmani sahib path do it with slow dheeraj, not fast. 
+143 - continue 
 
 chopayi explanation with thakur ji 
 https://www.youtube.com/watch?v=JO7hLE5XzdI&t=4s
