@@ -104,7 +104,8 @@
     "title": "sulhi",
     "subtitle": "sulhi",
     "lyrics": "files/sulhi.md",
-    "audio": "files/sulhi.mp3"
+    "audio": "files/sulhi.mp3",
+    "meanings": true
   }
 ,
   {

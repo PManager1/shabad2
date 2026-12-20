@@ -176,6 +176,12 @@ pani glass was spilled
 630 - if somebody is around u if u feel thats good 
 930 - whatever he thinks of. that will happen.  /.  Jay you too. 
 
+===
+SULHI 
+https://www.youtube.com/shorts/5HyD9fRJikw
+It goes back to who did to you. 
+
+
 
 
 
