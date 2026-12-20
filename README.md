@@ -182,6 +182,10 @@ https://www.youtube.com/shorts/5HyD9fRJikw
 It goes back to who did to you. 
 
 
+Jaap sahib di shakti 
+https://www.youtube.com/watch?v=MTW9qShH24g
+
+
 
 
 
