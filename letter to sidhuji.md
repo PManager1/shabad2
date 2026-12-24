@@ -117,6 +117,7 @@ In fugure i will also have the karoke style  option wehre i can only hear the ba
 
 ===========
 ==========
+ask sidhu you removed episode that we all and everyhign is uurja we need that talk
 
 
 ===========
