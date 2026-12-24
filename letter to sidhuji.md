@@ -1,7 +1,95 @@
-chagne mae to Jay Dass. 
+chagne name to Jay Dass. 
 
 
 My experience says: 
+Waheguru ji,  You have been immensely helpful to me on my journey. I'll tell you how below.... 
+
+I moved to USA ~20 years ago Jalandhar/ Mohalli. 
+
+In around 2006 when i was in india i started to face mild depression then one day i was in the footbal ground of my university ( in punjab ) Unbenonce to me, by god's grace out of nowhere I started chanting Om loudly and some great samadhi occured to me.  I had not clue what samadhi or dhyan is. 
+
+With that expreince I figured if i can do some dhyan, I ( my mental state)  feels better. 
+
+Then i will stop doing the dhyan and i will go towards the depression so this will keep on happening, I go towards depression and i will do dhyan to fix myself. 
+
+I never had no living Guru to guide me.
+Trust me I do not have no interest in wasting time with dhyan but God has created my life's circumstances that I have no choice but I have to do the dhyan. 
+
+So I have been doing dhyan for the last around ~20 years On & Off and 95% of the time its OFF. I only do when i have no choice but I have to bc otherwise I have no choice. 
+
+Frankly Id curse God why he made me like this when everybody else can live their lives normal but I have to find ( & Waste) my time meditating some of the mornings.   I have ADHD and its very difficutl for me to build a routine even when dhyan helps me. 
+
+
+Around a year ago I met with Mangal Ji on his channal and then followed by I met you via your youtube channel.
+
+After listening to you I dont know why but I have a strong ( spirtiual ) attraction towards you, and i know that you are not lying.  I (spiritually) love you.
+
+I listend to your videos specially the 213 where you said for three years you couldnt sleep. 
+in my case I would have to stop the meditation or else at night the sooksham thing will open by itself and they will do bad things like ( extra terrestrial beings was here fighting with me) to me like beating me Or Id hear weird sounds like construction going on but the sounds are like ive never heard of and its all negative.
+Unfortunately i have no leeway in turning this sooksham thing ON or OFF. 
+
+In your case you didnt stop meditating but in my case i Stopped meditating. 
+
+
+
+
+
+Id get scared and touch my ears that i wont do dhyan again,  but then again id feel depressed and life isnt that happy id have to do some dhyan. 
+
+Fucking life has become roller coaster. 
+
+
+
+
+
+
+
+
+
+
+Recently :  I feel that somebody ( God uncle ) do listens to me when i request him for somethign like show me the direction he does.
+
+And more over im OK for the kamayi bc I really dont want to come back to this world.
+& dhyan helps me avoid this dane age's addictions. 
+
+
+
+===========
+==========
+you say that your channel is working great bc Prabhu told you to do this Kaaj, 
+But how does a normal person who is beginner level ramp up his level so that he can get teh answer from the prabu in which kaaj / business he shoudl go into that will get him the maximum fruitful / benefits ?
+
+===========
+==========
+206-
+Divya drishti - after it opens its probem for few months
+How does one heal it fast ?
+
+
+===========
+==========
+If somebody meditates regularly but also go into kam vasna regularly , does this mean that no kamayi gets stored . or its all down the toilet ?
+
+
+===========
+==========
+
+
+
+===========
+==========
+
+
+
+
+
+
+
+===========
+==========
+
+
+
 As i speak the words of gurbani a subtle vigrations happens to the body like you say 
 good fuuhar on the body
 
@@ -21,3 +109,8 @@ I dont mind sharing the small site that i created to help me. so that sangat can
 
 
 Earlier i used to 
+
+
+
+
+

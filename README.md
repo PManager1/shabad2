@@ -185,8 +185,6 @@ https://www.youtube.com/watch?v=MTW9qShH24g
 
 
 
-
-
 japBani
 
 BaniPath.com
@@ -198,4 +196,8 @@ Gurbanilive.com
 
 Brahm Kvach : :
 108 beads (full mala)	2 hr 51 min 0 sec
+
+
+https://youtu.be/om6A8nUUStw?t=107
+Ek omkar satgur prasad shri vaheguru ji di fateh 
 
