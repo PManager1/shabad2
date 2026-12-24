@@ -201,3 +201,16 @@ Brahm Kvach : :
 https://youtu.be/om6A8nUUStw?t=107
 Ek omkar satgur prasad shri vaheguru ji di fateh 
 
+206-
+Rakhya de Shabad
+sidhu tells you recite the rakhya de shabad at night. 
+
+
+Detective Sidhu ਦੀ Emotional Life Story | Spiritual Talk | Adab Maan | 1 TV
+RU =   https://rumble.com/v7kgvbe-detective-sidhu-emotional-life-story.html
+https://www.youtube.com/watch?v=8Typo-bWH-Y
+4400 - DO NOT ARDASS FOR OTHER PEOPLE AT ALL. 
+Mera Daddy is lost for over two months from Mohalli, I'm willing to take any risk for him, 
+you say do not do ardas for other people, but i want to. 
+
+

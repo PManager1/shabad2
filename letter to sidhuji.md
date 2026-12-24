@@ -25,7 +25,7 @@ Around a year ago I met with Mangal Ji on his channal and then followed by I met
 After listening to you I dont know why but I have a strong ( spirtiual ) attraction towards you, and i know that you are not lying.  I (spiritually) love you.
 
 I listend to your videos specially the 213 where you said for three years you couldnt sleep. 
-in my case I would have to stop the meditation or else at night the sooksham thing will open by itself and they will do bad things like ( extra terrestrial beings was here fighting with me) to me like beating me Or Id hear weird sounds like construction going on but the sounds are like ive never heard of and its all negative.
+in my case I would have to stop the meditation or else at night the sooksham thing will open by itself and they will do bad things like ( extra terrestrial beings or goreya di films, all that imagination    was here fighting with me) to me like beating me Or Id hear weird sounds like construction going on but the sounds are like ive never heard of and its all negative.
 Unfortunately i have no leeway in turning this sooksham thing ON or OFF. 
 
 In your case you didnt stop meditating but in my case i Stopped meditating. 
@@ -73,20 +73,55 @@ If somebody meditates regularly but also go into kam vasna regularly , does this
 
 ===========
 ==========
+213-  ???? ( not sure )
+About the negative urja ( sooksham ) stuff that we discussed, but there are so many spirtual cults that are there who does the meditation etc , why dont they face these issues and only you and some others face these negative urja and almost nobody is talking about it ?
+
+yes they talk about health issues that people suffer but people rarely talks about problems they face in negative urja in sookham. 
+
+
+
+===========
+==========
+Sometime dhyan laya hunda last day da, next day after night sleep bi bolan nu bilkul man nhi karda par hun bani bi padni hai, ta ki kariye?
+
+
+
+===========
+==========
+i have never really had financial success in life & want to achieve that too, 
+Question: in teh back of my mind i m concerned that if i go after the god thing too much I may loose interst in the maaya, Bc i still wanna bhog that ,  I wanna go from Bhoog se tyaag tak LOL  I dont want to take the shortcut. 
+But i think if i keep on meditating one hour a day that hsoudl be good to go right ?
+
 
 
 
 ===========
 ==========
 
+JapBani.com
 
+if i read bani from gutka that is very bladn with no muscis, 
+so i created my own site where i have the top gayaks like satinder sartaj who sings japji, chopayi and all others with me, its a lot of more fun than reading bani myself, it just changes the whole game.   So reading bani turns into like Kirtan. 
+But i also make sure that i keep my reciting and signing before the singer so that way im kanthing ( roting ) the bani in my memory and i put my own  most effort in reciting the bani. 
+As a beginning I really enjoy it,  
 
+In fugure i will also have the karoke style  option wehre i can only hear the background music but it will only be me who is singing. we will eliminate the voice of the signer from the music. 
+ 
+ Do you have any issue with this ?
 
-
+ Also i have eliminated the need for the mala , the site keeps the count itself. and its a record that i can go back in time and see my history and i also write diary for what good things happen with me since i attached to Bani.
 
 
 ===========
 ==========
+
+
+===========
+==========
+
+===========
+==========
+
 
 
 
