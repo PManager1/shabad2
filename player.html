@@ -367,8 +367,7 @@
 
     /* ---------- The lyrics area (one column, the normal view) ---------- */
     #lyrics {
-      /* max-width: 800px; */
-      max-width: 1100px;
+      max-width: 800px;
       margin: 0 auto;
       padding: calc(var(--bar-h, 200px) + 40px) 24px 120px 24px;   /* --bar-h is the height of the top bar (the script sets it) */
     }
@@ -457,7 +456,7 @@
     @media (min-width: 901px) {
       /* The pages sit in a grid, two across: page 1 | page 2, then page 3 | page 4 ... */
       #lyrics.twoCol {
-        max-width: 1720px;
+        max-width: 1500px;
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 16px;
@@ -465,22 +464,12 @@
         padding: calc(var(--bar-h, 150px) + 16px) 24px 16px 24px;
       }
 
-      /* #lyrics.twoCol {
-        max-width: none;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-        align-items: start;
-        padding: calc(var(--bar-h, 150px) + 16px) 8px 16px 8px;
-      } */
-
       /* One page = exactly one screen tall (height is set by the script) */
       .page {
         height: var(--page-h, 500px);
         box-sizing: border-box;
         overflow: hidden;
-        /* padding: 8px 24px; */
-        padding: 8px 14px;
+        padding: 8px 24px;
         border: 1px solid #e3e5f3;
         border-radius: 14px;
         scroll-snap-align: start;
@@ -562,6 +551,7 @@
         <button id="bigger"  class="smallBtn" title="Bigger text">A+</button>
       </div>
       <div id="counterGroup">
+        <button id="countAuto" class="smallBtn cntBtn" title="Auto: add 1 to the count each time a Repeat round finishes">Auto</button>
         <button id="countMinus" class="smallBtn cntBtn" title="Count down by 1" aria-label="Count down by 1" disabled>−</button>
         <span id="countNum" title="Your count for this song" aria-live="polite">0</span>
         <button id="countPlus"  class="smallBtn cntBtn" title="Count up by 1" aria-label="Count up by 1" disabled>+</button>
@@ -1212,7 +1202,7 @@
     } catch (e) {}
 
     function applyRepeat() {
-      audio.loop = repeatOn && !abOn;                // true = the song starts again by itself (but while A-B is on, A-B does the looping)
+      audio.loop = false;                            // we restart the song ourselves (see the "ended" code in section 11), so we can count each round
       repeatBtn.classList.toggle("on", repeatOn);    // blue when on
       try { localStorage.setItem("baniRepeat", repeatOn ? "yes" : "no"); } catch (e) {}
     }
@@ -1285,6 +1275,36 @@
     window.addEventListener("pageshow", refreshCount);   // back/forward in the browser
     window.addEventListener("storage", function (e) {    // the same song open in another tab
       if (e.key === COUNT_KEY) refreshCount();
+    });
+
+    // Auto switch: when it is on (blue), each finished Repeat round adds 1 to the count
+    const countAuto = document.getElementById("countAuto");
+    let autoOn = false;
+
+    try {
+      autoOn = localStorage.getItem("baniAutoCount") === "yes";   // remember your choice
+    } catch (e) {}
+
+    function applyAuto() {
+      countAuto.classList.toggle("on", autoOn);
+      try { localStorage.setItem("baniAutoCount", autoOn ? "yes" : "no"); } catch (e) {}
+    }
+
+    countAuto.addEventListener("click", function () {
+      autoOn = !autoOn;
+      applyAuto();
+    });
+
+    applyAuto();
+
+    // Repeat on: when the song reaches the end, start again (and add 1 to the counter if Auto is on).
+    // (When A-B is on, A-B does the looping, so nothing is counted here.)
+    audio.addEventListener("ended", function () {
+      if (!repeatOn || abOn) return;
+      if (autoOn) setCount(count + 1);   // count only if Auto is on
+      audio.currentTime = 0;
+      const p = audio.play();
+      if (p && p.catch) p.catch(function () {});
     });
 
     applyLayout();
