@@ -100,6 +100,9 @@ But i think if i keep on meditating one hour a day that hsoudl be good to go rig
 
 JapBani.com
 
+It usualy takes me ~ 3 hours to finish the five banis in morning , but since im a beginner and nobody is ther to teach me the right pronounciation of some of the words so i take the help of Satinder sartaj  I use his song on japji sahib so that i dont make any mistakes while reciing it. & same for other songs as well. 
+
+
 if i read bani from gutka that is very bladn with no muscis, 
 so i created my own site where i have the top gayaks like satinder sartaj who sings japji, chopayi and all others with me, its a lot of more fun than reading bani myself, it just changes the whole game.   So reading bani turns into like Kirtan. 
 But i also make sure that i keep my reciting and signing before the singer so that way im kanthing ( roting ) the bani in my memory and i put my own  most effort in reciting the bani. 
