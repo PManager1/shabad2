@@ -178,6 +178,8 @@ pani glass was spilled
 SULHI 
 https://www.youtube.com/shorts/5HyD9fRJikw
 It goes back to who did to you. 
+Sulhi
+https://www.youtube.com/watch?v=Z0vyL7LHr8I
 
 
 Jaap sahib di shakti 
