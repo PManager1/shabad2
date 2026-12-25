@@ -101,6 +101,10 @@ Question: in teh back of my mind i m concerned that if i go after the god thing 
 But i think if i keep on meditating one hour a day that hsoudl be good to go right ?
 
 
+===========
+==========
+low priority: 
+Bahar for most people they like to talk good, and soemtimes te loki mazzak mazaak vich kyi bari vadha chadaa ke gal karde hai specially dating with , both sides know that he is exxagarating , and soemtimes it could be categorized as lying, will it go against me ?
 
 
 ===========
