@@ -1,6 +1,6 @@
 [
  {
-  "id": "start-pray",
+  "id": "pray",
   "title": "start-pray",
   "subtitle": "19 pages",
   "lyrics": "files/sidhu-pray.md",
@@ -8,7 +8,7 @@
   "detail": "files/sidhu-pray.md"
 },
  {
-  "id": "japji-meaning",
+  "id": "japji",
   "title": "Japji ",
   "subtitle": "19 pages",
   "lyrics": "files/japjim.md",
@@ -54,7 +54,7 @@
   
  
   {
-    "id": "Thir ghar",
+    "id": "Thir-ghar",
     "title": "Thir ghar",
     "subtitle": "1 pages - he said this is Bomb, he will open up your bla bla.    https://www.youtube.com/watch?v=n_IpNZpWLXM",
     "lyrics": "files/thirgharm.md",
@@ -109,13 +109,6 @@
     "meanings": true
   },
 
-   {
-    "id": "===========",
-    "title": "=================================",
-    "subtitle": "-",
-    "lyrics": "files/aarti.md",
-    "audio": "files/aarti.mp3"
-  },
   {
     "id": "sulhi",
     "title": "sulhi",

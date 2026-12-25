@@ -76,25 +76,84 @@
       font-weight: 500;
     }
 
-    /* The Reset all button, under the list */
+    /* The row under the list: date + Save on the left, Stats + Reset all on the right */
     #tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       margin-top: 6px;
-      text-align: right;
     }
 
-    #resetAll {
+    #saveGroup,
+    #otherTools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    #saveDate {
       height: 36px;
+      box-sizing: border-box;
+      padding: 0 12px;
+      border: 1px solid #d3d8f8;
+      border-radius: 18px;
+      background: #ffffff;
+      color: #1a2a6c;
+      font: inherit;
+      font-size: 14px;
+    }
+
+    #resetAll,
+    #saveBtn,
+    #statsLink {
+      display: inline-block;
+      height: 36px;
+      line-height: 36px;
       padding: 0 16px;
       border: none;
       border-radius: 18px;
       background: #eef0fb;
       color: #1a2a6c;
+      font: inherit;
       font-size: 14px;
+      line-height: 36px;
+      text-decoration: none;
       cursor: pointer;
     }
 
-    #resetAll:hover {
+    #resetAll:hover,
+    #statsLink:hover {
       background: #d3d8f8;
+    }
+
+    /* Save is the main button, so it is dark blue */
+    #saveBtn {
+      background: #1a2a6c;
+      color: #ffffff;
+    }
+
+    #saveBtn:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    /* Messages under the buttons */
+    #saveMsg {
+      margin-top: 10px;
+      font-size: 14px;
+      min-height: 20px;
+    }
+
+    #saveMsg.ok  { color: #1f7a45; }
+    #saveMsg.err { color: #b3261e; }
+
+    #lastSaved {
+      margin-top: 2px;
+      font-size: 13px;
+      color: #6b6b80;
     }
 
     .card:hover {
@@ -121,8 +180,17 @@
     <div id="list">Loading...</div>
 
     <div id="tools">
-      <button id="resetAll" title="Set the count of every song back to 0">Reset all counts</button>
+      <div id="saveGroup">
+        <input id="saveDate" type="date" title="The day these counts are for" />
+        <button id="saveBtn" title="Save the counts above for the chosen day">Save counts</button>
+      </div>
+      <div id="otherTools">
+        <a id="statsLink" href="stats.html" title="See the totals of all saved days">Stats</a>
+        <button id="resetAll" title="Set the count of every song back to 0">Reset all counts</button>
+      </div>
     </div>
+    <div id="saveMsg" role="status"></div>
+    <div id="lastSaved"></div>
 
     <br/><br/>
     <h4>Note on how to get maximum benefits: </h4>
@@ -143,6 +211,7 @@ Putting in this active effort (with total Awareness) is what brings results. By 
   
   <script>
     const list = document.getElementById("list");
+    let allSongs = [];     // the songs from songs.json (the Save button needs the list of ids)
 
     // Read songs.json and make one link for each song
     fetch("songs.json")
@@ -152,6 +221,7 @@ Putting in this active effort (with total Awareness) is what brings results. By 
       })
       .then(function (songs) {
         list.innerHTML = "";
+        allSongs = songs;
 
         songs.forEach(function (song) {
           const link = document.createElement("a");
@@ -221,6 +291,108 @@ Putting in this active effort (with total Awareness) is what brings results. By 
       if (!confirm("Are you sure? This sets the count of EVERY song back to 0.")) return;
       try { localStorage.removeItem(COUNT_KEY); } catch (e) {}
       showCounts();
+    });
+
+    // ===== Save the counts to the server (one record for each day) =====
+    const saveDate  = document.getElementById("saveDate");
+    const saveBtn   = document.getElementById("saveBtn");
+    const saveMsg   = document.getElementById("saveMsg");
+    const lastSaved = document.getElementById("lastSaved");
+    const LAST_KEY  = "baniLastSaved";     // remembers the last save, like {"date":"2026-12-24","at":"..."}
+
+    // Today's date on THIS computer, written like 2026-12-24 (not the server's clock)
+    function todayLocal() {
+      const d = new Date();
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+
+    saveDate.value = todayLocal();     // starts on today
+    saveDate.max   = todayLocal();     // you cannot pick a day in the future
+
+    function say(text, kind) {
+      saveMsg.textContent = text;
+      saveMsg.className = kind || "";
+    }
+
+    function showLastSaved() {
+      let last = null;
+      try { last = JSON.parse(localStorage.getItem(LAST_KEY)); } catch (e) {}
+      if (!last || !last.date) { lastSaved.textContent = ""; return; }
+      const when = new Date(last.at).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+      lastSaved.textContent = "Last saved: " + last.date + " (at " + when + ")";
+    }
+    showLastSaved();
+
+    // Read the answer of the server (it sends JSON). If it is not JSON, give back {}.
+    async function readJson(res) {
+      try { return await res.json(); } catch (e) { return {}; }
+    }
+
+    // A readable text for a server answer that was not OK
+    function problem(res, data) {
+      if (data.error) return data.error;
+      if (res.status === 404) return "the page could not find the server address /api. Is the proxy set up in vite.config.js?";
+      if (res.status >= 500) return "the server did not answer. Is it running?";
+      return "server error (" + res.status + ")";
+    }
+
+    saveBtn.addEventListener("click", async function () {
+      const today = todayLocal();
+      saveDate.max = today;
+      const date = saveDate.value;
+
+      if (!date)          { say("Pick a date first.", "err"); return; }
+      if (date > today)   { say("You cannot save a day in the future.", "err"); return; }
+      if (!allSongs.length) { say("The song list is not loaded yet. Try again in a moment.", "err"); return; }
+
+      // Every song goes in the record, even with 0, so later we can tell "did 0" from "not saved"
+      const saved = loadCounts();
+      const counts = {};
+      allSongs.forEach(function (song) {
+        counts[song.id] = Math.max(0, Math.floor(Number(saved[song.id]) || 0));
+      });
+
+      saveBtn.disabled = true;
+      say("Saving...", "");
+
+      try {
+        // An older day: if it already has a record, ask before replacing it
+        if (date < today) {
+          const check = await fetch("/api/counts/" + date);
+          const found = await readJson(check);
+          if (check.ok) {
+            if (!confirm("There is already a saved record for " + date + ". Replace it with the counts on this page?")) {
+              say("Not saved.", "");
+              return;
+            }
+          } else if (!(check.status === 404 && found.error)) {
+            throw new Error(problem(check, found));        // a real problem, not just "no record yet"
+          }
+        }
+
+        // Same address every time: the server creates the day, or replaces it
+        const res = await fetch("/api/counts/" + date, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ counts: counts })
+        });
+        const data = await readJson(res);
+        if (!res.ok) throw new Error(problem(res, data));
+
+        say(date + ": " + (data.status === "created" ? "saved (a new day)." : "updated (the earlier record was replaced)."), "ok");
+        try { localStorage.setItem(LAST_KEY, JSON.stringify({ date: date, at: new Date().toISOString() })); } catch (e) {}
+        showLastSaved();
+      } catch (e) {
+        // A TypeError here means the browser could not reach the server at all
+        say("Could not save: " + (e instanceof TypeError ? "cannot reach the server. Is it running?" : e.message), "err");
+      } finally {
+        saveBtn.disabled = false;
+      }
+    });
+
+    // If the page stays open past midnight, the newest allowed day moves forward
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) saveDate.max = todayLocal();
     });
   </script>
 </body>
