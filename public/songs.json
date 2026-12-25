@@ -83,6 +83,15 @@
     "lyrics": "files/rakhia.md",
     "audio": "files/rakhia.mp3"
   },
+
+  
+  {
+    "id": "sohila",
+    "title": "sohila",
+    "subtitle": "",
+    "lyrics": "files/rakhia.md",
+    "audio": "files/sohila.mp3"
+  },
   {
     "id": "Kvach",
     "title": "Brahm-Kvach",
