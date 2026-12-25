@@ -1,299 +1,45 @@
-ਸਿਰ ਮਸ੍ਤਕ ਰਖੵਾ ਪਾਰਬ੍ਰਹਮੰ ਹਸ੍ਤ ਕਾਯਾ ਰਖੵਾ ਪਰਮੇਸ੍ਵਰਹ ॥
-
-सिर मस्तक रख्या पारब्रहमं हस्त काया रख्या परमेस्वरह ॥
-
-Sir mastk rakhyaa paarabrhamann hast kaayaa rakhyaa paramesvrah ||
-
-The Supreme Lord God has protected my head and forehead; the Transcendent Lord has protected my hands and body.
-
-Guru Arjan Dev ji / / Slok Sahaskriti / Guru Granth Sahib ji - Ang 1358 (#58037)
-
-ਆਤਮ ਰਖੵਾ ਗੋਪਾਲ ਸੁਆਮੀ ਧਨ ਚਰਣ ਰਖੵਾ ਜਗਦੀਸ੍ਵਰਹ ॥
-
-आतम रख्या गोपाल सुआमी धन चरण रख्या जगदीस्वरह ॥
-
-Aatam rakhyaa gopaal suaamee dhan chara(nn) rakhyaa jagadeesvrah ||
-
-God, my Lord and Master, has saved my soul; the Lord of the Universe has saved my wealth and feet.
-
-Guru Arjan Dev ji / / Slok Sahaskriti / Guru Granth Sahib ji - Ang 1358 (#58038)
-
-ਸਰਬ ਰਖੵਾ ਗੁਰ ਦਯਾਲਹ ਭੈ ਦੂਖ ਬਿਨਾਸਨਹ ॥
-
-सरब रख्या गुर दयालह भै दूख बिनासनह ॥
-
-Sarab rakhyaa gur dayaalah bhai dookh binaasanah ||
-
-The Merciful Guru has protected everything, and destroyed my fear and suffering.
-
-Guru Arjan Dev ji / / Slok Sahaskriti / Guru Granth Sahib ji - Ang 1358 (#58039)
-
-ਭਗਤਿ ਵਛਲ ਅਨਾਥ ਨਾਥੇ ਸਰਣਿ ਨਾਨਕ ਪੁਰਖ ਅਚੁਤਹ ॥੫੨॥
-
-भगति वछल अनाथ नाथे सरणि नानक पुरख अचुतह ॥५२॥
-
-Bhagati vachhal anaath naathe sara(nn)i naanak purakh achutah ||52||
-
-God is the Lover of His devotees, the Master of the masterless. Nanak has entered the Sanctuary of the Imperishable Primal Lord God. ||52||
-
-Guru Arjan Dev ji / / Slok Sahaskriti / Guru Granth Sahib ji - Ang 1358 (#58040)
-
-ਘੋਰ ਦੁਖੵੰ ਅਨਿਕ ਹਤੵੰ ਜਨਮ ਦਾਰਿਦ੍ਰੰ ਮਹਾ ਬਿਖੵਾਦੰ ॥
-
-घोर दुख्यं अनिक हत्यं जनम दारिद्रं महा बिख्यादं ॥
-
-Ghor dukhyann anik hatyann janam daaridrann mahaa bikhyaadann ||
-
-Excruciating pain, countless killings, reincarnation, poverty and terrible misery
-
-Guru Arjan Dev ji / / Slok Sahaskriti / Guru Granth Sahib ji - Ang 1355 (#57923)
-
-ਮਿਟੰਤ ਸਗਲ ਸਿਮਰੰਤ ਹਰਿ ਨਾਮ ਨਾਨਕ ਜੈਸੇ ਪਾਵਕ ਕਾਸਟ ਭਸਮੰ ਕਰੋਤਿ ॥੧੮॥
-
-मिटंत सगल सिमरंत हरि नाम नानक जैसे पावक कासट भसमं करोति ॥१८॥
-
-Mitantt sagal simarantt hari naam naanak jaise paavak kaasat bhasamann karoti ||18||
-
-Are all destroyed by meditating in remembrance on the Lord's Name, O Nanak, just as fire reduces piles of wood to ashes. ||18||
-
-Guru Arjan Dev ji / / Slok Sahaskriti / Guru Granth Sahib ji - Ang 1355 (#57924)
-
-ਸੋਰਠਿ ਮਹਲਾ ੫ ॥
-
-सोरठि महला ५ ॥
-
-Sorathi mahalaa 5 ||
-
-Sorat'h, Fifth Mehl:
-
-Guru Arjan Dev ji / Raag Sorath / / Guru Granth Sahib ji - Ang 626 (#27254)
-
-ਗੁਰ ਕਾ ਸਬਦੁ ਰਖਵਾਰੇ ॥
-
-गुर का सबदु रखवारे ॥
-
-Gur kaa sabadu rakhavaare ||
-
-The Word of the Guru's Shabad is my Saving Grace.
-
-Guru Arjan Dev ji / Raag Sorath / / Guru Granth Sahib ji - Ang 626 (#27255)
-
-ਚਉਕੀ ਚਉਗਿਰਦ ਹਮਾਰੇ ॥
-
-चउकी चउगिरद हमारे ॥
-
-Chaukee chaugirad hamaare ||
-
-It is a guardian posted on all four sides around me.
-
-Guru Arjan Dev ji / Raag Sorath / / Guru Granth Sahib ji - Ang 626 (#27256)
-
-ਰਾਮ ਨਾਮਿ ਮਨੁ ਲਾਗਾ ॥
-
-राम नामि मनु लागा ॥
-
-Raam naami manu laagaa ||
-
-My mind is attached to the Lord's Name.
-
-Guru Arjan Dev ji / Raag Sorath / / Guru Granth Sahib ji - Ang 626 (#27257)
-
-ਜਮੁ ਲਜਾਇ ਕਰਿ ਭਾਗਾ ॥੧॥
-
-जमु लजाइ करि भागा ॥१॥
-
-Jamu lajaai kari bhaagaa ||1||
-
-The Messenger of Death has run away in shame. ||1||
-
-Guru Arjan Dev ji / Raag Sorath / / Guru Granth Sahib ji - Ang 626 (#27258)
-
-ਪ੍ਰਭ ਜੀ ਤੂ ਮੇਰੋ ਸੁਖਦਾਤਾ ॥
-
-प्रभ जी तू मेरो सुखदाता ॥
-
-Prbh jee too mero sukhadaataa ||
-
-O Dear Lord, You are my Giver of peace.
-
-Guru Arjan Dev ji / Raag Sorath / / Guru Granth Sahib ji - Ang 626 (#27259)
-
-ਬੰਧਨ ਕਾਟਿ ਕਰੇ ਮਨੁ ਨਿਰਮਲੁ ਪੂਰਨ ਪੁਰਖੁ ਬਿਧਾਤਾ ॥ ਰਹਾਉ ॥
-
-बंधन काटि करे मनु निरमलु पूरन पुरखु बिधाता ॥ रहाउ ॥
-
-Banddhan kaati kare manu niramalu pooran purakhu bidhaataa || rahaau ||
-
-The Perfect Lord, the Architect of Destiny, has shattered my bonds, and made my mind immaculately pure. || Pause ||
-
-Guru Arjan Dev ji / Raag Sorath / / Guru Granth Sahib ji - Ang 626 (#27260)
-
-ਨਾਨਕ ਪ੍ਰਭੁ ਅਬਿਨਾਸੀ ॥
-
-नानक प्रभु अबिनासी ॥
-
-Naanak prbhu abinaasee ||
-
-O Nanak, God is eternal and imperishable.
-
-Guru Arjan Dev ji / Raag Sorath / / Guru Granth Sahib ji - Ang 626 (#27261)
-
-ਤਾ ਕੀ ਸੇਵ ਨ ਬਿਰਥੀ ਜਾਸੀ ॥
-
-ता की सेव न बिरथी जासी ॥
-
-Taa kee sev na birathee jaasee ||
-
-Service to Him shall never go unrewarded.
-
-Guru Arjan Dev ji / Raag Sorath / / Guru Granth Sahib ji - Ang 626 (#27262)
-
-ਅਨਦ ਕਰਹਿ ਤੇਰੇ ਦਾਸਾ ॥
-
-अनद करहि तेरे दासा ॥
-
-Anad karahi tere daasaa ||
-
-Your slaves are in bliss;
-
-Guru Arjan Dev ji / Raag Sorath / / Guru Granth Sahib ji - Ang 626 (#27263)
-
-ਜਪਿ ਪੂਰਨ ਹੋਈ ਆਸਾ ॥੨॥੪॥੬੮॥
-
-जपि पूरन होई आसा ॥२॥४॥६८॥
-
-Japi pooran hoee aasaa ||2||4||68||
-
-Chanting and meditating, their desires are fulfilled. ||2||4||68||
-
-Guru Arjan Dev ji / Raag Sorath / / Guru Granth Sahib ji - Ang 626 (#27264)
-
-ਬਿਲਾਵਲੁ ਮਹਲਾ ੫ ॥
-
-बिलावलु महला ५ ॥
-
-Bilaavalu mahalaa 5 ||
-
-Bilaaval, Fifth Mehl:
-
-Guru Arjan Dev ji / Raag Bilaval / / Guru Granth Sahib ji - Ang 819 (#34993)
-
-ਤਾਤੀ ਵਾਉ ਨ ਲਗਈ ਪਾਰਬ੍ਰਹਮ ਸਰਣਾਈ ॥
-
-ताती वाउ न लगई पारब्रहम सरणाई ॥
-
-Taatee vaau na lagaee paarabrham sara(nn)aaee ||
-
-The hot wind does not even touch one who is under the Protection of the Supreme Lord God.
-
-Guru Arjan Dev ji / Raag Bilaval / / Guru Granth Sahib ji - Ang 819 (#34994)
-
-ਚਉਗਿਰਦ ਹਮਾਰੈ ਰਾਮ ਕਾਰ ਦੁਖੁ ਲਗੈ ਨ ਭਾਈ ॥੧॥
-
-चउगिरद हमारै राम कार दुखु लगै न भाई ॥१॥
-
-Chaugirad hamaarai raam kaar dukhu lagai na bhaaee ||1||
-
-On all four sides I am surrounded by the Lord's Circle of Protection; pain does not afflict me, O Siblings of Destiny. ||1||
-
-Guru Arjan Dev ji / Raag Bilaval / / Guru Granth Sahib ji - Ang 819 (#34995)
-
-ਸਤਿਗੁਰੁ ਪੂਰਾ ਭੇਟਿਆ ਜਿਨਿ ਬਣਤ ਬਣਾਈ ॥
-
-सतिगुरु पूरा भेटिआ जिनि बणत बणाई ॥
-
-Satiguru pooraa bhetiaa jini ba(nn)at ba(nn)aaee ||
-
-I have met the Perfect True Guru, who has done this deed.
-
-Guru Arjan Dev ji / Raag Bilaval / / Guru Granth Sahib ji - Ang 819 (#34996)
-
-ਰਾਮ ਨਾਮੁ ਅਉਖਧੁ ਦੀਆ ਏਕਾ ਲਿਵ ਲਾਈ ॥੧॥ ਰਹਾਉ ॥
-
-राम नामु अउखधु दीआ एका लिव लाई ॥१॥ रहाउ ॥
-
-Raam naamu aukhadhu deeaa ekaa liv laaee ||1|| rahaau ||
-
-He has given me the medicine of the Lord's Name, and I enshrine love for the One Lord. ||1|| Pause ||
-
-Guru Arjan Dev ji / Raag Bilaval / / Guru Granth Sahib ji - Ang 819 (#34997)
-
-ਰਾਖਿ ਲੀਏ ਤਿਨਿ ਰਖਨਹਾਰਿ ਸਭ ਬਿਆਧਿ ਮਿਟਾਈ ॥
-
-राखि लीए तिनि रखनहारि सभ बिआधि मिटाई ॥
-
-Raakhi leee tini rakhanahaari sabh biaadhi mitaaee ||
-
-The Savior Lord has saved me, and eradicated all my sickness.
-
-Guru Arjan Dev ji / Raag Bilaval / / Guru Granth Sahib ji - Ang 819 (#34998)
-
-ਕਹੁ ਨਾਨਕ ਕਿਰਪਾ ਭਈ ਪ੍ਰਭ ਭਏ ਸਹਾਈ ॥੨॥੧੫॥੭੯॥
-
-कहु नानक किरपा भई प्रभ भए सहाई ॥२॥१५॥७९॥
-
-Kahu naanak kirapaa bhaee prbh bhae sahaaee ||2||15||79||
-
-Says Nanak, God has showered me with His Mercy; He has become my help and support. ||2||15||79||
-
-Guru Arjan Dev ji / Raag Bilaval / / Guru Granth Sahib ji - Ang 819 (#34999)
-
-ਸਲੋਕੁ ॥
-
-सलोकु ॥
-
-Saloku ||
-
-Shalok:
-
-Guru Arjan Dev ji / Raag Gauri / Bavan Akhri (M: 5) / Guru Granth Sahib ji - Ang 256 (#11272)
-
-ਜਹ ਸਾਧੂ ਗੋਬਿਦ ਭਜਨੁ ਕੀਰਤਨੁ ਨਾਨਕ ਨੀਤ ॥
-
-जह साधू गोबिद भजनु कीरतनु नानक नीत ॥
-
-Jah saadhoo gobid bhajanu keeratanu naanak neet ||
-
-Where the Holy people constantly vibrate the Kirtan of the Praises of the Lord of the Universe, O Nanak
-
-Guru Arjan Dev ji / Raag Gauri / Bavan Akhri (M: 5) / Guru Granth Sahib ji - Ang 256 (#11273)
-
-ਣਾ ਹਉ ਣਾ ਤੂੰ ਣਹ ਛੁਟਹਿ ਨਿਕਟਿ ਨ ਜਾਈਅਹੁ ਦੂਤ ॥੧॥
-
-णा हउ णा तूं णह छुटहि निकटि न जाईअहु दूत ॥१॥
-
-(Nn)aa hau (nn)aa toonn (nn)ah chhutahi nikati na jaaeeahu doot ||1||
-
-- the Righteous Judge says, ""Do not approach that place, O Messenger of Death, or else neither you nor I shall escape!"" ||1||
-
-Guru Arjan Dev ji / Raag Gauri / Bavan Akhri (M: 5) / Guru Granth Sahib ji - Ang 256 (#11274)
-
-ਸਲੋਕ ਮਃ ੫ ॥
-
-सलोक मः ५ ॥
-
-Salok M: 5 ||
-
-Shalok, Fifth Mehl:
-
-Guru Arjan Dev ji / Raag Gujri / Gujri ki vaar (M: 5) / Guru Granth Sahib ji - Ang 519 (#23219)
-
-ਮਨ ਮਹਿ ਚਿਤਵਉ ਚਿਤਵਨੀ ਉਦਮੁ ਕਰਉ ਉਠਿ ਨੀਤ ॥
-
-मन महि चितवउ चितवनी उदमु करउ उठि नीत ॥
-
-Man mahi chitavau chitavanee udamu karau uthi neet ||
-
-Within my mind, I think thoughts of always rising early, and making the effort.
-
-Guru Arjan Dev ji / Raag Gujri / Gujri ki vaar (M: 5) / Guru Granth Sahib ji - Ang 519 (#23220)
-
-ਹਰਿ ਕੀਰਤਨ ਕਾ ਆਹਰੋ ਹਰਿ ਦੇਹੁ ਨਾਨਕ ਕੇ ਮੀਤ ॥੧॥
-
-हरि कीरतन का आहरो हरि देहु नानक के मीत ॥१॥
-
-Hari keeratan kaa aaharo hari dehu naanak ke meet ||1||
-
-O Lord, my Friend, please bless Nanak with the habit of singing the Kirtan of the Lord's Praises. ||1||
-
-Guru Arjan Dev ji / Raag Gujri / Gujri ki vaar (M: 5) / Guru Granth Sahib ji - Ang 519 (#23221)
+ਵਾਹਿਗੁਰੂ ਸਾਡੇ ਸਭ ਤੇ ਮਿਹਰ ਕਰਨ, ਚੜ੍ਹਦੀ ਕਲਾ ਬਖਸ਼ਣ ਸਾਨੂੰ ਸਾਰਿਆਂ ਨੂੰ ਚਰਨੀ ਲਾਉਣ, ਅੰਮ੍ਰਿਤ ਵੇਲਾ ਸੰਭਾਲਣ ਦਾ 
+
+ਬਲ ਬਖਸ਼ਣ, ਇਕਾਗਰ ਚਿੱਤ ਹੋ ਕੇ ਸ਼ਰਧਾ ਦੇ ਨਾਲ ਨਾਮ ਸਿਮਰਨ ਜਪਨ ਦਾ, ਬਾਣੀ ਪੜ੍ਹਨ ਦਾ, ਸਿਮਰਨ ਕਰਨ ਦਾ ਬਲ ਬਖਸ਼ਣ 
+
+ਵਾਹਿਗੁਰੂ ਵਾਹਿਗੁਰੂ ਵਾਹਿਗੁਰੂ। ਅਰਵਿੰਦ ਆਨ ਫਤਿਹ ਕਰਨ ਪਿਤਾ ਪਰਮੇਸ਼ਰ ਸੋਝੀ ਦੇਣ ਸਾਨੂੰ ਸੱਚ ਤੇ ਪਹਿਰਾ ਦੇਣ ਦਾ ਬਲ 
+ਬਖਸ਼ਣ। ਮਾਂ ਬਾਪ ਦੀ ਸੇਵਾ ਕਰਨ ਦਾ ਬਲ ਬਖਸ਼ਣ ਵਾਹਿਗੁਰੂ ਵਾਹਿਗੁਰੂ ਬਜ਼ੁਰਗਾਂ ਨੂੰ ਚੰਗੀਆਂ ਸਿਹਤਾਂ, ਲੰਬੀਆਂ ਉਮਰਾਂ, 
+ਤੰਦਰੁਸਤੀਆਂ ਬਖਸ਼ਣ ਪਿਤਾ ਪਰਮੇਸ਼ਰ ਲੋਕ ਸੁਖੀਓ ਪਰਲੋਕ ਸੁਹੇਲੇ ਕਰਨ ਵਾਹਿਗੁਰੂ ਵਾਹਿਗੁਰੂ ਧੰਨ ਨਿਰੰਕਾਰ ਧੰਨ ਨਿਰੰਕਾਰ 
+ਧੰਨ ਨਿਰੰਕਾਰ ਸਾਡੇ ਘਰਾਂ ਦੇ ਵਿੱਚ ਜੋ ਸਾਡੇ ਬੱਚੇ ਨੇ ਪਿਤਾ ਪਰਮੇਸ਼ਰ ਉਹਨਾਂ ਤੇ ਮਿਹਰ ਕਰਨ ਕਿਰਪਾ ਕਰਨ ਉਹਨਾਂ ਨੂੰ 
+ਗੁਰਸਿੱਖੀ ਸੇਵਕੀ ਦਾ ਬਲ ਬਖਸ਼ਣ ਤਾਂ ਜੋ ਗੁਰਸਿੱਖੀ ਸੇਵਕੀ ਨਿਭਾ ਸਕਣ, ਚਰਨੀ ਲੱਗ ਸਕਣ, ਮਰਿਆਦਾ ਨੂੰ ਕਮਾ ਸਕਣ, ਆਪਸ 
+ਵਿੱਚ ਪ੍ਰੇਮ ਪਿਆਰ ਸੁਭਾਗ ਹੋਵੇ ਸਾਰੇ ਪਰਿਵਾਰ ਦੇ ਵਿੱਚ। ਆਪ ਜੀ ਦੀ ਕਿਰਪਾ ਸਦਕਾ ਹੈ ਪਿਤਾ ਪਰਮੇਸ਼ਵਰ ਮੇਹਰਾਂ ਦੇ ਘਰ 
+ਵਿੱਚ ਆ ਕੇ ਹੋਰ ਮੇਹਰ ਕਿਰਪਾ ਕਰਨਾ। ਸ਼ੁੱਧ ਲਕਸ਼ਮੀ ਸਾਡੇ ਘਰਾਂ ਦੇ ਵਿੱਚ ਆਵੇ ਗਰੀਬ ਨਿਵਾਜ਼ ਆ ਜਾਓ ਸਾਡੇ ਘਰਾਂ ਦੇ 
+ਵਿੱਚ ਧਰਮ ਦਾ, ਦਇਆ ਦਾ ਵਾਸ ਹੋਵੇ। ਹਰ ਮੈਦਾਨ ਫਤਿਹ ਹੋਵੇ ਗਰੀਬ ਨਿਵਾਜ਼ ਵਾਹਿਗੁਰੂ ਵਾਹਿਗੁਰੂ ਵਾਹਿਗੁਰੂ ਬਰਕਤਾਂ 
+ਪਾਉਣਾ ਪੜ੍ਹਦੇ ਢੱਕਣਾ ਜੋ ਧਨ ਆਵੇ ਜ਼ਿਆਦਾਤਰ ਧਨ ਧਰਮ ਕਰਮ ਦੇ ਕੰਮ ਵਿੱਚ ਲੱਗੇ ਗਰੀਬ ਨਿਵਾਜ਼ ਵਾਹਿਗੁਰੂ ਵਾਹਿਗੁਰੂ 
+ਵਾਹਿਗੁਰੂ ਧੰਨ ਧੰਨ ਗੁਰੂ ਨਾਨਕ ਪਾਤਸ਼ਾਹ ਦਇਆ ਦੇ ਸਾਗਰ ਗਰੀਬ ਨਿਵਾਜ਼ ਮਾੜੇ ਖਾਨ ਪੀਣ ਤੋਂ, ਮਾੜੀ ਸੰਗਤ ਤੋਂ, ਮਾੜੇ 
+ਵਿਚਾਰਾਂ ਤੋਂ, ਮਾੜੇ ਕੰਮਾਂ ਕਾਰਾਂ ਤੋਂ ਰੱਖਿਆ ਕਰਨਾ ਗਰੀਬ ਨਿਵਾਜ਼ ਅਸੀਂ ਸਾਰੇ ਕਲਯੁਗੀ ਜੀਵ ਹਾਂ ਗਰੀਬ ਨਿਵਾਜ਼ ਖਿਨ 
+ਖਿਨ ਭੁੱਲਣਹਾਰ ਹਾਂ ਸਾਡੀ ਸਭ ਦੀ ਮੱਤ ਕਾਮ, ਕ੍ਰੋਧ, ਲੋਭ, ਮੋਹ, ਹੰਕਾਰ ਅਤੇ ਅਗਿਆਨਤਾ ਨਾਲ ਭਰੀ ਹੋਈ ਗਰੀਬ ਨਿਵਾਜ਼ ਆਪ 
+ਜੀ ਹੋਰ ਮੇਹਰ ਕਰੋ, ਕਿਰਪਾ ਕਰੋ ਆਪ ਸਭ ਤਾਕਤਾਂ ਦੇ ਮਾਲਕ ਗਰੀਬ ਨਿਵਾਜ਼ ਮਣੀ ਜੋਤ ਸਰੂਪ ਐਨਰਜੀ ਪ੍ਰਕਾਸ਼ਮਈ ਤਾਕਤ ਮੇਰੀ 
+ਬਲਸ਼ਾਲੀ ਪਵਿੱਤਰ ਆਤਮਾ ਆਪ ਜੀ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਕੋਟਿ ਕੋਟਿ ਨਮਸਕਾਰ ਗਿਣਤ ਗਿਣ ਧੰਨਵਾਦ ਤੂੰ ਹੀ ਤੋਂ ਤੂੰ ਹੀ ਤੋਂ ਤੂੰ 
+ਹੀ ਤੋਂ ਤੂੰ ਹੀ ਤੋਂ ਤੂੰ ਹੀ ਤੋਂ ਤੂੰ ਹੀ ਤੋਂ ਤੂੰ ਹੀ ਤੋਂ ਤੂੰ ਹੀ ਤੋਂ ਤੂੰ ਹੀ ਤੋਂ ਤੂੰ ਹੀ ਤੋਂ ਤੂੰ ਹੀ ਤੋਂ ਤੂੰ 
+ਹੀ ਤੋਂ ਤੂੰ ਹੀ ਤੋਂ ਤੂੰ ਹੀ ਤੋਂ ਤੂੰ ਹੀ ਤੋਂ ਤੂੰ ਹੀ ਤੋਂ ਤੂੰ ਹੀ ਤੋਂ ਤੂੰ ਹੀ ਤੋਂ ਤੂੰ ਹੀ ਤੋਂ ਤੂੰ ਹੀ ਤੋਂ ਤੂੰ 
+ਹੀ ਤੋਂ ਸਾਰੀਆਂ ਸ੍ਰਿਸ਼ਟੀਆਂ ਦੇ ਮਾਲਕ, ਸਾਰੀਆਂ ਤਾਕਤਾਂ ਦੇ ਮਾਲਕ, ਸਾਰੇ ਬ੍ਰਹਿਮੰਡਾਂ ਦੇ ਮਾਲਕ, ਸਭ ਦੇ ਪਾਲਣਹਾਰ ਕਣ 
+ਕਣ ਵਿੱਚ ਵਿਰਾਜਮਾਨ ਸਭ ਦੇ ਦਿਲਾਂ ਦੀਆਂ ਜਾਣਨ ਵਾਲੇ ਸਭ ਨੂੰ ਬਖਸ਼ਣਹਾਰ ਗਰੀਬ ਨਿਵਾਜ਼ ਆਪ ਜੀ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਬਾਰ 
+ਬਾਰ ਕੋਟਿ ਕੋਟਿ ਨਮਸਕਾਰ ਬੇਅੰਤ ਬੇਅੰਤ ਧੰਨਵਾਦ ਮੇਹਰਾਂ ਦੇ ਘਰ ਵਿੱਚ ਆ ਕੇ ਹੋਰ ਮੇਹਰ ਕਿਰਪਾ ਕਰਨਾ ਗਰੀਬ ਨਿਵਾਜ਼ ਧੰਨ 
+ਧੰਨ ਗੁਰੂ ਨਾਨਕ ਪਾਤਸ਼ਾਹ ਦਇਆ ਦੇ ਸਾਗਰ ਗਰੀਬ ਨਿਵਾਜ਼ ਧੰਨ ਧੰਨ ਸ਼੍ਰੀ ਗੁਰੂ ਅੰਗਦ ਦੇਵ ਜੀ ਮਹਾਰਾਜ, ਧੰਨ ਧੰਨ ਸ਼੍ਰੀ 
+ਗੁਰੂ ਅਮਰਦਾਸ ਜੀ ਮਹਾਰਾਜ, ਧੰਨ ਧੰਨ ਸ਼੍ਰੀ ਗੁਰੂ ਰਾਮਦਾਸ ਜੀ ਮਹਾਰਾਜ ਧੰਨ ਧੰਨ ਸ਼੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ ਮਹਾਰਾਜ, 
+ਧੰਨ ਧੰਨ ਸ਼੍ਰੀ ਗੁਰੂ ਹਰਗੋਬਿੰਦ ਸਾਹਿਬ ਜੀ ਮਹਾਰਾਜ, ਧੰਨ ਧੰਨ ਸ਼੍ਰੀ ਗੁਰੂ ਹਰਿਰਾਇ ਜੀ ਮਹਾਰਾਜ ਧੰਨ ਧੰਨ ਸ਼੍ਰੀ 
+ਗੁਰੂ ਹਰਿਕ੍ਰਿਸ਼ਨ ਜੀ ਮਹਾਰਾਜ, ਧੰਨ ਧੰਨ ਸ਼੍ਰੀ ਗੁਰੂ ਤੇਗ ਬਹਾਦਰ ਜੀ ਮਹਾਰਾਜ ਧੰਨ ਧੰਨ ਦਸਵੀਂ ਪਾਤਸ਼ਾਹੀ ਸ਼੍ਰੀ 
+ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ ਮਹਾਰਾਜ ਸਰਬੰਸ ਦਾਨੀ ਕਲਗੀਆਂ ਵਾਲੀ ਸਰਕਾਰ ਰਾਜਿਆਂ ਦੇ ਮਹਾਰਾਜ ਸਰਬ ਕਲਾ ਸੰਪੂਰਨ ਸਰਵ ਕਲਾ 
+ਸਮਰੱਥ ਬਾਜਾਂ ਵਾਲੀ ਸਰਕਾਰ ਧੰਨ ਧੰਨ ਦਸਾਂ ਗੁਰੂਆਂ ਦੀ ਜੋਤ ਸ਼੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਮਹਾਰਾਜ ਤੁਰਕੀ ਬਾਣੀ ਆਈ 
+ਤਿਨ ਸਭ ਲਈ ਚਿੰਤ ਮਟਾਈ ਆਪ ਸਭ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਦਾਸ ਵੱਲੋਂ, ਸਾਰੇ ਪਰਿਵਾਰ ਵੱਲੋਂ, ਸਮੂਹ ਸੰਗਤ ਵੱਲੋਂ ਕੋਟਿ ਕੋਟਿ 
+ਨਮਸਕਾਰ ਬੇਅੰਤ ਬੇਅੰਤ ਧੰਨਵਾਦ ਗਰੀਬ ਨਿਵਾਜ਼ ਬਹੁਤ ਮੇਹਰ ਕਿਰਪਾ ਹੈ ਅੱਗੇ ਵੀ ਮੇਹਰਾਂ ਭਰਿਆ ਹੱਥ ਰੱਖਣਾ ਸਾਰੇ ਪਰਿਵਾਰ 
+ਤੇ ਸੰਗਤ ਤੇ ਪਹਿਰੇ ਲਾਉਣ ਦੀ ਕਿਰਪਾਲਤਾ ਕਰਨਾ ਧੰਨ ਧੰਨ ਸ਼ਹੀਦਾਂ ਦੇ ਸਰਤਾਜ ਸ਼੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦੇਵ ਜੀ ਮਹਾਰਾਜ, 
+ਸ਼੍ਰੀ ਗੁਰੂ ਤੇਗ ਬਹਾਦਰ ਜੀ ਮਹਾਰਾਜ ਧੰਨ ਧੰਨ ਸ਼ਹੀਦ ਬਾਬਾ ਦੀਪ ਸਿੰਘ ਜੀ ਮਹਾਰਾਜ ਧੰਨ ਧੰਨ ਸ਼੍ਰੀ ਬਾਬਾ ਬੰਦਾ ਸਿੰਘ 
+ਜੀ ਬਹਾਦਰ ਅਤੇ ਸਮੂਹ ਸ਼ਹੀਦ ਸਿੰਘਾਂ ਦੇ ਚਰਨਾਂ ਵਿੱਚ ਕੋਟਿ ਕੋਟਿ ਨਮਸਕਾਰ ਬੇਅੰਤ ਬੇਅੰਤ ਧੰਨਵਾਦ ਸਾਰੇ ਪਰਿਵਾਰ ਤੇ 
+ਪਹਿਰੇ ਲਾਉਣ ਦੀ ਕਿਰਪਾਲਤਾ ਕਰਨਾ ਗਲਤੀਆਂ ਭੁੱਲਾਂ ਚੁੱਕਾਂ ਦੀਆਂ ਮਾਫ਼ੀਆਂ ਦੇਣਾ ਗਰੀਬ ਨਿਵਾਜ਼ ਧੰਨ ਧੰਨ ਸਾਡੇ ਵੱਡੇ 
+ਵਡੇਰੇ, ਸਾਡੇ ਪਿੱਤਰ, ਕੁਲ ਦੇਵੀ ਦੇਵਤਾ, ਸਥਾਨੀਆ ਦੇਵੀ ਦੇਵਤਾ, ਸਰੀਰਾਂ ਦੇ ਦੇਵੀ ਦੇਵਤਾ ਧੰਨ ਨਿਰੰਕਾਰ ਧੰਨ ਨਿਰੰਕਾਰ 
+ਧੰਨ ਨਿਰੰਕਾਰ ਸਬਰ ਸੰਤੋਖ ਦਾ ਬਲ ਬਖਸ਼ਣਾ ਗਰੀਬ ਨਿਵਾਜ਼ ਭਾਣਾ ਮੰਨਣ ਦਾ ਬਲ ਬਖਸ਼ਣਾ ਵਾਹਿਗੁਰੂ ਵਾਹਿਗੁਰੂ ਵਾਹਿਗੁਰੂ 
+ਆਪ ਜੀ ਦਾ ਦਿੱਤਾ ਹੀ ਖਾਵਣਾ ਗਰੀਬ ਨਿਵਾਜ਼ ਧੰਨ ਗੁਰੂ ਨਾਨਕ ਧੰਨ ਗੁਰੂ ਨਾਨਕ ਧੰਨ ਗੁਰੂ ਨਾਨਕ ਸਿਮਰਨ ਕਰਦਿਆਂ ਬਾਣੀ 
+ਪੜ੍ਹਦਿਆਂ ਦੁਨਿਆਦਾਰੀ ਚ ਵਿਚਰਦਿਆਂ ਅਰਦਾਸ ਬੇਨਤੀ ਕਰਦਿਆਂ ਜਨਮਾਂ ਜਨਮਾਂ ਤੋਂ ਬੇਅੰਤ ਬੇਅੰਤ ਬੇਅੰਤ ਬੇਅੰਤ ਬੇਅੰਤ 
+ਬੇਅੰਤ ਗਲਤੀਆਂ ਭੁੱਲਾਂ ਚੁੱਕਾਂ ਹੋਈਆਂ ਅਤੇ ਹੋ ਰਹੀਆਂ ਨੇ ਵਾਹਿਗੁਰੂ ਵਾਹਿਗੁਰੂ ਵਾਹਿਗੁਰੂ ਆਪ ਜੀ ਬਖਸ਼ਣਹਾਰ ਗਰੀਬ 
+ਨਿਵਾਜ਼ ਬਖਸ਼ਿਓ ਦਾਸ ਨੂੰ ਕਲਯੁਗੀ ਜੀਵ ਨੂੰ ਆਪ ਜੀ ਦਾ ਹੀ ਓਟ ਆਸਰਾ ਹੈ ਮਹਾਰਾਜ ਆਉਣ ਵਾਲੇ ਭਿਆਨਕ ਸਮੇਂ ਤੋਂ ਸਾਡੀ ਸਭ 
+ਦੀ ਰੱਖਿਆ ਕਰਨਾ ਗਰੀਬ ਨਿਵਾਜ਼ ਸੋਝੀ ਬਖਸ਼ਣਾ ਪਹਿਰੇ ਲਾਉਣਾ ਵਾਹਿਗੁਰੂ ਵਾਹਿਗੁਰੂ ਵਾਹਿਗੁਰੂ ਸਾਰੇ ਪਰਿਵਾਰ ਨੂੰ ਆਪਸ 
+ਵਿੱਚ ਪ੍ਰੇਮ ਪਿਆਰ ਸੁਭਾਗ ਬਖਸ਼ਣਾ ਵਾਹਿਗੁਰੂ ਸੇ ਪਿਆਰੇ ਮਿਲਾਇਓ ਜਿਨ੍ਹਾਂ ਮਿਲਿਆ ਆਪ ਜੀ ਦਾ ਨਾਮ ਸਵਾਸ ਸਵਾਸ ਚਿੱਤ 
+ਆਵੇ ਵਾਹਿਗੁਰੂ ਵਾਹਿਗੁਰੂ ਵਾਹਿਗੁਰੂ ਨਾਨਕ ਨਾਮ ਚੜ੍ਹਦੀ ਕਲਾ ਤੇਰੇ ਭਾਣੇ ਸਰਬੱਤ ਦਾ ਭਲਾ ਬੋਲੇ ਸੋ ਨਿਹਾਲ ਸਤਿ ਸ੍ਰੀ 
+ਅਕਾਲ ਵਾਹਿਗੁਰੂ ਜੀ ਕਾ ਖਾਲਸਾ ਵਾਹਿਗੁਰੂ ਜੀ ਕੀ ਫਤਿਹ।

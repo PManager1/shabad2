@@ -10,6 +10,11 @@ In around 2006 when i was in india i started to face mild depression then one da
 
 With that expreince I figured if i can do some dhyan, I ( my mental state)  feels better. 
 
+My dhyan = Humming only for 40 - 50 mins, then sit silently.  
+
+Few months ago i changed humming to say OM loudly I get more results. way less thoughts and amazing silence ( nothingness ) experience, is it ok ?  i hope im not doing any shakti thing , i dont want to complicate my life; lol 
+
+
 Then i will stop doing the dhyan and i will go towards the depression so this will keep on happening, I go towards depression and i will do dhyan to fix myself. 
 
 I never had no living Guru to guide me.
@@ -58,6 +63,9 @@ And more over im OK for the kamayi bc I really dont want to come back to this wo
 ==========
 you say that your channel is working great bc Prabhu told you to do this Kaaj, 
 But how does a normal person who is beginner level ramp up his level so that he can get teh answer from the prabu in which kaaj / business he shoudl go into that will get him the maximum fruitful / benefits ?
+
+Since im not on bhram marg ( ) and i cant laga samadhis  like you say imphasize, so how do i know 
+whats my line of work ?
 
 ===========
 ==========
@@ -121,9 +129,22 @@ ask sidhu you removed episode that we all and everyhign is uurja we need that ta
 
 
 ===========
+204- 
+31:00 -After mooladhar 50% fight with sex drops.  It’s the most powerful chakra.  IT takes time and most dont win it. 
+The more you jap the more the kam creates trouble for you, make you pareshan more. Why bc it knows if you go out o fists clutches, you will be out. 
+
 ==========
+Thakur ji takls about do bani with dhyan/ awareness , ki mann sutta peya hai, osnu jagana hai, 
+ you rarely tal abouT it , can you please talk ?
 
 ===========
+
+154-
+whatever kamayi we do all that goes to the God  
+why does he needs the energy urja ?
+He already have a lot of urja then hes going to use this energy in the world…. 
+why is everybody after the urja ,  is urja the real currency ????
+
 ==========
 
 

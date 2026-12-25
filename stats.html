@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bani Stats</title>
+
+  <link rel="apple-touch-icon" sizes="180x180" href="files/favicon_io/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="files/favicon_io/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="files/favicon_io/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <!-- Gurmukhi font from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gurmukhi:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      margin: 0;
+      background: #ffffff;
+      color: #4a4a5a;
+      font-family: "Noto Sans Gurmukhi", sans-serif;
+    }
+
+    #page {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 40px 20px 80px 20px;
+    }
+
+    #backLink {
+      display: inline-block;
+      height: 40px;
+      line-height: 40px;
+      padding: 0 14px;
+      border-radius: 20px;
+      background: #eef0fb;
+      color: #1a2a6c;
+      text-decoration: none;
+      font-size: 15px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: 28px;
+      color: #1a2a6c;
+      margin: 0 0 24px 0;
+    }
+
+    /* The big card with the number for all banis together */
+    #grand {
+      padding: 24px 20px;
+      margin-bottom: 24px;
+      border-radius: 14px;
+      background: #1a2a6c;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    #grandNum {
+      font-size: 48px;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    #grandLabel {
+      font-size: 16px;
+      margin-top: 4px;
+    }
+
+    #grandSub {
+      font-size: 13px;
+      margin-top: 6px;
+      opacity: 0.8;
+    }
+
+    /* One row for each bani */
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+      border-radius: 14px;
+      background: #f4f5fc;
+    }
+
+    .row .name {
+      font-size: 20px;
+      color: #1a2a6c;
+      min-width: 0;
+    }
+
+    .row .total {
+      flex-shrink: 0;
+      min-width: 40px;
+      height: 40px;
+      padding: 0 12px;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 20px;
+      background: #ffffff;
+      color: #1a2a6c;
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    #msg {
+      font-size: 15px;
+      color: #4a4a5a;
+    }
+
+    #msg.err {
+      color: #b3261e;
+    }
+
+    #note {
+      margin-top: 20px;
+      font-size: 13px;
+      color: #6b6b80;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="page">
+    <a id="backLink" href="index.html">← Back</a>
+    <h1>Stats</h1>
+
+    <div id="msg">Loading...</div>
+
+    <div id="grand" hidden>
+      <div id="grandNum">0</div>
+      <div id="grandLabel">All banis, all time</div>
+      <div id="grandSub"></div>
+    </div>
+
+    <div id="rows"></div>
+
+    <div id="note" hidden>Only the days you saved with the Save button are counted here.</div>
+  </div>
+
+  <script>
+    const msg      = document.getElementById("msg");
+    const grand    = document.getElementById("grand");
+    const grandNum = document.getElementById("grandNum");
+    const grandSub = document.getElementById("grandSub");
+    const rows     = document.getElementById("rows");
+    const note     = document.getElementById("note");
+
+    function fail(text) {
+      msg.textContent = text;
+      msg.className = "err";
+    }
+
+    // Numbers like 1234 are shown as 1,234
+    function fmt(n) {
+      return Number(n).toLocaleString();
+    }
+
+    // Get the song list (for the names and the order) and the totals from the server at the same time
+    Promise.all([
+      fetch("songs.json").then(function (res) {
+        if (!res.ok) throw new Error("songs.json not found");
+        return res.json();
+      }),
+      fetch("/api/totals").then(async function (res) {
+        let data = {};
+        try { data = await res.json(); } catch (e) {}
+        if (!res.ok) {
+          if (data.error) throw new Error(data.error);
+          if (res.status === 404) throw new Error("the page could not find the server address /api. Is the proxy set up in vite.config.js?");
+          throw new Error("the server did not answer. Is it running?");
+        }
+        return data;
+      })
+    ])
+    .then(function (results) {
+      const songs  = results[0];
+      const totals = results[1];
+      const per    = totals.perBani || {};
+
+      msg.hidden = true;
+      grand.hidden = false;
+      note.hidden = false;
+
+      grandNum.textContent = fmt(totals.grandTotal || 0);
+      grandSub.textContent = totals.days === 1 ? "from 1 saved day" : "from " + fmt(totals.days || 0) + " saved days";
+
+      // The banis in the same order as the home page
+      const shown = {};
+      songs.forEach(function (song) {
+        shown[song.id] = true;
+        addRow(song.title, per[song.id] || 0);
+      });
+
+      // Anything saved earlier that is no longer in songs.json still counts, so show it by its id
+      Object.keys(per).forEach(function (id) {
+        if (!shown[id]) addRow(id, per[id]);
+      });
+    })
+    .catch(function (e) {
+      // A TypeError means the browser could not reach the server at all
+      fail("Could not load the stats: " + (e instanceof TypeError ? "cannot reach the server. Is it running?" : e.message));
+    });
+
+    function addRow(title, total) {
+      const row = document.createElement("div");
+      row.className = "row";
+
+      const name = document.createElement("div");
+      name.className = "name";
+      name.textContent = title;
+      row.appendChild(name);
+
+      const num = document.createElement("span");
+      num.className = "total";
+      num.textContent = fmt(total);
+      row.appendChild(num);
+
+      rows.appendChild(row);
+    }
+  </script>
+</body>
+</html>

@@ -1,5 +1,13 @@
 [
  {
+  "id": "start-pray",
+  "title": "start-pray",
+  "subtitle": "19 pages",
+  "lyrics": "files/sidhu-pray.md",
+  "audio": "files/sidhu-pray.m4a",
+  "detail": "files/sidhu-pray.md"
+},
+ {
   "id": "japji-meaning",
   "title": "Japji ",
   "subtitle": "19 pages",
