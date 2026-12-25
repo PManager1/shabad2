@@ -1,5 +1,72 @@
 chagne name to Jay Dass. 
 
+======
+======
+
+Waheguru ji,  
+
+
+Dass  (Menu) nu kise parmatma ya shaktiya vich koi interest nahi hai,  maybe its changing with your sangat. 
+
+Dass sirf odo hi dhyan karda hai jado dukh hunda hai ya extreme lodh hundi hai,  Dass has ADHD which makes me more prone to depression. 
+
+So to help me deal with that,   Dass pichle 15 saal to on and off dhyaan kar reha hai, Ehna 15 years de vich off di matra 98% hai, atte On dhyaan di matra 2% di hovegi.
+
+If I didnt have to do dhyan I'm sure i wont be interested in dhyan so dong the dhyan is like my majboori. 
+
+Dhyan vich Dass humming di sound karde hai , jehda mann ate vichara nu shanti denda hai, vichar katt ya stop  ho jaande hai,    
+
+Dass nu tussi bohot change lagde ho and spiritually im very attracted to you. 
+
+For the last 60 days I'm enjoying singing bani nitnem, Rass / anand vi anda hai, so I didnt do much dhyan during these days bc im trying to get my grip on bani pronounciation etc.  so i practice singing bani. 
+
+Recently i started the dhyan & this has been my prior expeirence as well, after I do the an hour long dhyan, next day i dont want to talk or think bc the mind is in the zero state.  I dont like to talk or engage in nothing until as late as possible during the day. 
+
+
+But I think as per the Bani rules, its importnat to do the bani everyday, so my question is do i skip doing the bani next days or what ?  Kindly das da marg darshan karo. 
+
+
+======
+
+Waheguru ji,
+
+Honestly, I don’t really have an interest in God or higher powers—though being around your sangat might be starting to shift that.
+
+I usually only meditate when I’m hurting or in extreme need. I have ADHD, which makes me more prone to depression. To cope with that, I’ve had this meditation practice for about 15 years, though I haven’t been consistent—maybe only 2% discipline or consistency over that whole time. 
+
+If I didn’t need it, I’m sure I wouldn’t do it at all; it feels more like a necessity than a choice.
+
+
+When I meditate, I make a humming sound. It calms my mind and slows or stops my thoughts.
+
+Spiritually I feel very drawn to you.
+
+For the last 60 days, I’ve been enjoying reciting Bani (Nitnem) and feeling rass and anand from it. Because I’ve been focusing on my pronunciation and practicing singing Bani, I haven’t done much meditation during this time.
+
+Recently, I went back to meditating, and the same old pattern came back: after an hour-long session, my mind hits a "zero state" & stays like that for the next day. I don’t want to talk and keep myself in silence as long as possible, though i can do the work.
+
+Since Bani is supposed to be done daily, my question is: should I skip Bani on those post-meditation days, or what should I do? Please guide me.
+
+
+
+____
+Main sari zindagi tuhada dhanvaad kara ta vi thoda hai. 
+
+
+I've been listening to you sincie you started,  Spiritually I feel very drawn to you.
+
+The episode of 213 where you said for three years you couldnt sleep bc of these negative entities. 
+In my case I had similar experience, & I would have to stop the meditation or else at night I'll enter into the  sooksham by itself and these enttities (who look like extra terrestrial beings with weird bad sounds/ noises ) they will come and do  
+ do bad things to me like beating me , or will fly me , Or Id hear weird sounds like construction going on but the sounds are like ive never heard of and its all negative.
+ 
+Unfortunately i have no leeway to turn this OFF. 
+
+In your case you didnt stop meditating but in my case i Stopped meditating.  but bc i cant completely stop meditating I h
+
+
+ 
+=============
+==============
 
 My experience says: 
 Waheguru ji,  You have been immensely helpful to me on my journey. I'll tell you how below.... 
@@ -29,8 +96,8 @@ Around a year ago I met with Mangal Ji on his channal and then followed by I met
 
 After listening to you I dont know why but I have a strong ( spirtiual ) attraction towards you, and i know that you are not lying.  I (spiritually) love you.
 
-I listend to your videos specially the 213 where you said for three years you couldnt sleep. 
-in my case I would have to stop the meditation or else at night the sooksham thing will open by itself and they will do bad things like ( extra terrestrial beings or goreya di films, all that imagination    was here fighting with me) to me like beating me Or Id hear weird sounds like construction going on but the sounds are like ive never heard of and its all negative.
+I've listend to your videos specially the 213 where you said for three years you couldnt sleep. 
+In my case I would have to stop the meditation or else at night the sooksham thing will open by itself and they will do bad things like ( extra terrestrial beings or goreya di films, all that imagination    was here fighting with me) to me like beating me Or Id hear weird sounds like construction going on but the sounds are like ive never heard of and its all negative.
 Unfortunately i have no leeway in turning this sooksham thing ON or OFF. 
 
 In your case you didnt stop meditating but in my case i Stopped meditating. 

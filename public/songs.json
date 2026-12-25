@@ -1,7 +1,7 @@
 [
  {
   "id": "pray",
-  "title": "start-pray",
+  "title": "pray",
   "subtitle": "19 pages",
   "lyrics": "files/sidhu-pray.md",
   "audio": "files/sidhu-pray.m4a",
@@ -9,7 +9,7 @@
 },
  {
   "id": "japji",
-  "title": "Japji ",
+  "title": "ਜਪੁਜੀ ਸਾਹਿਬ ",
   "subtitle": "19 pages",
   "lyrics": "files/japjim.md",
   "audio": "files/japji.mp3",
@@ -19,7 +19,7 @@
   
    {
     "id": "JapSahib2",
-    "title": "Jaap Sahib",
+    "title": "ਜਾਪੁ ਸਾਹਿਬ",
     "subtitle": "25 pages - run at 0.5 speed ( no need for audio just say it ) | Full of Shakti | no problem will stay in front of it | great for poot pret & its for today’s problems like JOB / Work ( thakur ji)  |  | |  ",
     "lyrics": "files/JapSahib.md",
     "audio": "files/JapSahib-singalong.mp3"
