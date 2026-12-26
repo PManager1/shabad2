@@ -4,10 +4,14 @@ chagne name to Jay Dass.
 ====
 =====
 
-add below:  ive never shared this with anybody yet.   Frankly i get the feeling prabhu is trying hard to push me towards him ( by creating hurdles in my life and creating dukh ) bc he knows only when he creates problems Id go towards him.  but ive been relucatant.  
+add below:  ive never shared this with anybody yet.   Frankly i get the feeling prabhu is trying hard to push me towards him ( by creating hurdles in my life and creating dukh ) bc he knows only when he creates problems Id go towards him.  but ive been relucatant.    Id spend many years of hardwork and its result is swaah. Really and everybody laughs at me. 
+
+
 Sometimes it feels like i have asked prabhu in past life that do not let me go into or win into anything worldy in life bc that will create dukh in me and i will have no choice but to turn towards God.   
 
-But when in real life things dont workout it drags me into more failure stamps on me. but i also feel that somebody's protective hand is there to protect me. 
+But when in real life things dont workout it drags me into more failure stamps on me. 
+This time my dad who has dementia has gone missing from home ( Mohalli ), its been 60 days now. 
+But i also feel that somebody's protective hand is there to protect me. 
 
 
 
