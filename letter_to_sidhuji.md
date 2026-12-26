@@ -1,5 +1,55 @@
 chagne name to Jay Dass. 
 
+
+====
+=====
+
+add below:  ive never shared this with anybody yet.   Frankly i get the feeling prabhu is trying hard to push me towards him ( by creating hurdles in my life and creating dukh ) bc he knows only when he creates problems Id go towards him.  but ive been relucatant.  
+Sometimes it feels like i have asked prabhu in past life that do not let me go into or win into anything worldy in life bc that will create dukh in me and i will have no choice but to turn towards God.   
+
+But when in real life things dont workout it drags me into more failure stamps on me. but i also feel that somebody's protective hand is there to protect me. 
+
+
+
+
+Waheguru ji,
+
+Main sari zindagi tuhada dhanvaad kara ta vi thoda hai. I have been listening to you since you started the channel, and spiritually, I feel very drawn to you.
+
+Honestly, I don’t really have an interest in God or shaktis though being around your sangat might be starting to shift that.
+
+I usually only meditate when I’m hurting or in extreme need. I have ADHD, which makes me more prone to depression. To cope with that, I’ve been meditating on and off (mostly) for ~ 15 years, though I haven’t been consistent—maybe only 2% discipline over that whole time.  If I didn’t need it, I’m sure I wouldn’t do it at all; it feels more like a necessity than a choice. When I meditate, I make a humming sound, which calms my mind and slows or stops my thoughts.
+
+
+My Experience with the Sooksham & Episode 213 ---
+In Episode 213, you mentioned that for three years you couldn't sleep because of negative entities. I had a very similar experience. If I didn't stop meditating, I would automatically enter the sooksham at night. These entities (which looked like extraterrestrial beings) would come and do bad things to me—like beating me or flying me around. I would also hear weird, intense negative sounds, almost like construction, unlike anything I’ve ever heard before. I’d usually forget the exact details within a few hours or days, but I’d be left very scarred.
+
+Unfortunately, I have no way to turn this off. Unlike you, I didn't know what I was going through and didn't even realize it was the sooksham world until very recently—so I had to stop meditating.
+
+Recent Trip to India & Positive Changes
+A month ago, I had to travel to India because of decades-long problems going on in my home. Having seen your videos, I was concerned about kita karaya. After going to a number of people there, we finally found some help.
+
+Since returning to the US, I’ve noticed major shifts:
+
+My family's health in India has improved.
+I used to have stomach issues after eating langar at the Guru Ghar, and that is completely gone now.
+I am able to do a lot of seva be-jhijhak (without hesitation), which was never the case before.
+I can think much more clearly.
+A few days ago, when I entered the sooksham at night, I only saw two bad entities—so the impact feels reduced by 90% or more. (I haven't seen an improvement in my business/work yet, which has been going through a very bad time.)
+
+My Question for You
+For the last 60 days, I’ve been enjoying reciting Bani (Nitnem) and feeling rass and anand from it. Because I’ve been focusing on my pronunciation and practicing singing Bani, I haven’t done much meditation during this time.
+
+Recently, I went back to meditating, and the same old pattern returned: after an hour-long session, my mind hits a "zero state" and stays like that for the next day. I don’t want to talk and prefer to stay in silence as long as possible, though I am still able to do my work. Frankly, I dont feel like reading bani or shabad too. 
+
+Since Bani is supposed to be done daily, should I skip Bani on those post-meditation days, or what should I do? Please guide me.
+
+With deepest gratitude,
+Das Jay 
+
+
+
+
 ======
 ======
 
@@ -57,14 +107,37 @@ I've been listening to you sincie you started,  Spiritually I feel very drawn to
 
 The episode of 213 where you said for three years you couldnt sleep bc of these negative entities. 
 In my case I had similar experience, & I would have to stop the meditation or else at night I'll enter into the  sooksham by itself and these enttities (who look like extra terrestrial beings with weird bad sounds/ noises ) they will come and do  
- do bad things to me like beating me , or will fly me , Or Id hear weird sounds like construction going on but the sounds are like ive never heard of and its all negative.
+ do bad things to me like beating me , or will fly me , Or Id hear weird sounds like construction going on but the sounds are like ive never heard of and its all negative. Frankly id forget the experience in few hours/ days, but id be left very scarred.
+
  
 Unfortunately i have no leeway to turn this OFF. 
 
-In your case you didnt stop meditating but in my case i Stopped meditating.  but bc i cant completely stop meditating I h
+In your case you didnt stop meditating but in my case, not knowing what I was going through, i had to stop meditating. 
+I didnt even know it is the sookham world until very recently. 
+
+A month ago I had to go to india bc of a lot of problems been going on in my home for decades. 
+Since i've seen your videos i was concenred about ( kita karaya ) so 
+after going to a number of people we have found some help. 
+
+After coming back to US I noticed that my family's health in india got better, I used to go to guru ghar but after the langar i would have issues with my stomach but thats gone now and Id do alot of seva  be chichak which was never the case before. 
+I can think more clearly now, 
+a few days ago at night I had entry into the sookham and i only saw two bad entities, so its impact is reduced by 90% or more. 
+I have not seen the impact on my business/ work which have been going through a very bad time. 
+
+
+
 
 
  
+=============
+==============
+
+=============
+==============
+
+=============
+==============
+
 =============
 ==============
 
